@@ -682,24 +682,19 @@ const Navbar = () => {
             className='md:hidden absolute top-full left-0 right-0 w-full bg-[#F8F7F4] border-t border-[#202020]/10 shadow-xl max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain z-[55]'
           >
             {/* Date */}
-            <div className='px-5 py-3 bg-[#202020] text-[#E4E1DC]/80'>
-              <div className='flex items-center gap-2 text-xs'>
-                <FiCalendar size={14} className='text-[#A9B7AA]' />
+
+            <div className='px-5 py-2.5 bg-[#202020] text-[#E4E1DC]'>
+              <div className='flex items-center gap-2 text-[11px]'>
+                <FiCalendar size={13} className='text-[#A9B7AA] shrink-0' />
                 <span>{dates.english}</span>
               </div>
 
-              <div className='flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 pl-[22px]'>
-                {dates.bangla && (
-                  <span className='text-[11px] text-[#A9B7AA]'>
-                    {dates.bangla}
-                  </span>
-                )}
+              <div className='flex flex-wrap items-center gap-x-2 gap-y-1 mt-1.5 pl-[21px] text-[10px]'>
+                <span className='text-[#A9B7AA]'>{dates.bangla}</span>
 
-                {dates.hijri && (
-                  <span className='text-[11px] text-[#A9B7AA]'>
-                    {dates.hijri}
-                  </span>
-                )}
+                <span className='text-white/30'>|</span>
+
+                <span className='text-[#A9B7AA]'>{dates.hijri}</span>
               </div>
             </div>
 

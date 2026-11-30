@@ -1218,9 +1218,9 @@ const NewsDetail = () => {
             <section className='bg-[#F8F7F4] border border-[#202020]/10 p-4 sm:p-5'>
               <div className='flex items-center justify-between gap-3 pb-3 mb-2 border-b border-[#202020]/15'>
                 <div>
-                  <p className='text-[10px] tracking-[0.18em] font-bold text-[#34483C] mb-1'>
+                  {/* <p className='text-[10px] tracking-[0.18em] font-bold text-[#34483C] mb-1'>
                     LATEST UPDATES
-                  </p>
+                  </p> */}
                   <h2 className='text-xl font-bold text-[#202020]'>
                     সর্বশেষ সংবাদ
                   </h2>
