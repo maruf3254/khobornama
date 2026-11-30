@@ -90,7 +90,7 @@ const SectionHeading = ({
 }) => (
   <div className='flex items-end justify-between border-b border-[#202020]/20 pb-3 mb-6'>
     <div>
-      <p className='flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] text-[#34483C] uppercase mb-2'>
+      <p className='flex items-center gap-2 text-[13px] sm:text-[15px] font-semibold tracking-[0.18em] text-[#34483C] uppercase mb-2'>
         {Icon && <Icon size={13} />}
         {eyebrow}
       </p>

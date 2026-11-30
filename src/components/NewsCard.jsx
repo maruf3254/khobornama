@@ -144,7 +144,7 @@ const NewsCard = ({ news, variant = 'default' }) => {
           </div>
 
           <div className='flex-1 min-w-0 flex flex-col justify-center'>
-            <span className='text-xs font-semibold text-[#34483C] mb-1.5'>
+            <span className='text-s font-semibold text-[#34483C] mb-1.5'>
               {category}
             </span>
 
