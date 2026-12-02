@@ -17,9 +17,6 @@ import NewsCard from '../components/NewsCard'
 // Helpers
 // ========================================
 
-const toBanglaNumber = value =>
-  String(value).replace(/[0-9]/g, digit => '০১২৩৪৫৬৭৮৯'[Number(digit)])
-
 const getNewsArray = response => {
   const data = response?.data?.data
 
@@ -29,6 +26,71 @@ const getNewsArray = response => {
 
   return []
 }
+
+const uniqueNews = news => {
+  const seen = new Set()
+
+  return news.filter(item => {
+    const id = item?._id
+
+    if (!id || seen.has(String(id))) return false
+
+    seen.add(String(id))
+    return true
+  })
+}
+
+const filterNews = (news, excludedIds = []) => {
+  const excluded = new Set(excludedIds.map(String))
+
+  return uniqueNews(news).filter(item => !excluded.has(String(item._id)))
+}
+
+// ========================================
+// Advertisement Configuration
+// ========================================
+
+const advertisements = [
+  {
+    id: 1,
+    image: 'https://i.imgur.com/hdoCmkD.png',
+    website: 'https://xisly.net',
+    alt: 'বিজ্ঞাপন'
+  },
+  {
+    id: 2,
+    image: 'https://i.imgur.com/NHlCgZd.png',
+    website: 'https://xisly.net',
+    alt: 'বিজ্ঞাপন'
+  },
+  {
+    id: 3,
+    image: 'https://i.imgur.com/IoQrwUk.png',
+    website: 'https://xisly.net',
+    alt: 'বিজ্ঞাপন'
+  }
+]
+
+// ========================================
+// Advertisement Banner
+// ========================================
+
+const Advertisement = ({ ad, className = '' }) => (
+  <a
+    href={ad.website}
+    target='_blank'
+    rel='noopener noreferrer sponsored'
+    aria-label={ad.alt}
+    className={`block w-full overflow-hidden ${className}`}
+  >
+    <img
+      src={ad.image}
+      alt={ad.alt}
+      loading='lazy'
+      className='block w-full h-auto aspect-[8/1] object-cover hover:opacity-95 transition-opacity duration-300'
+    />
+  </a>
+)
 
 // ========================================
 // Skeleton
@@ -40,10 +102,10 @@ const NewsSkeleton = ({ variant = 'default' }) => {
       <div className='flex gap-4 animate-pulse'>
         <div className='w-28 sm:w-36 aspect-[4/3] shrink-0 bg-[#202020]/10 rounded-sm' />
 
-        <div className='flex-1 space-y-3 py-3'>
+        <div className='flex-1 space-y-3 py-2'>
           <div className='h-3 w-1/3 bg-[#202020]/10 rounded' />
-          <div className='h-4 w-full bg-[#202020]/10 rounded' />
-          <div className='h-4 w-4/5 bg-[#202020]/10 rounded' />
+          <div className='h-5 w-full bg-[#202020]/10 rounded' />
+          <div className='h-5 w-4/5 bg-[#202020]/10 rounded' />
           <div className='h-3 w-1/2 bg-[#202020]/10 rounded' />
         </div>
       </div>
@@ -53,21 +115,22 @@ const NewsSkeleton = ({ variant = 'default' }) => {
   if (variant === 'featured') {
     return (
       <div className='animate-pulse'>
-        <div className='h-[300px] sm:h-[400px] bg-[#202020]/10 rounded-sm' />
-        <div className='space-y-3 mt-4'>
-          <div className='h-4 w-1/4 bg-[#202020]/10 rounded' />
-          <div className='h-7 w-full bg-[#202020]/10 rounded' />
-          <div className='h-4 w-4/5 bg-[#202020]/10 rounded' />
+        <div className='h-[300px] sm:h-[400px] lg:h-[460px] bg-[#202020]/10 rounded-sm' />
+
+        <div className='space-y-3 mt-5'>
+          <div className='h-5 w-1/4 bg-[#202020]/10 rounded' />
+          <div className='h-8 w-full bg-[#202020]/10 rounded' />
+          <div className='h-5 w-4/5 bg-[#202020]/10 rounded' />
         </div>
       </div>
     )
   }
 
   return (
-    <div className='bg-[#F8F7F4] border border-[#202020]/5 overflow-hidden animate-pulse'>
+    <div className='bg-white border border-[#202020]/5 overflow-hidden animate-pulse'>
       <div className='aspect-[16/10] bg-[#202020]/10' />
 
-      <div className='p-4 space-y-4'>
+      <div className='p-5 space-y-4'>
         <div className='h-4 w-1/3 bg-[#202020]/10 rounded' />
         <div className='h-5 w-full bg-[#202020]/10 rounded' />
         <div className='h-5 w-4/5 bg-[#202020]/10 rounded' />
@@ -82,29 +145,27 @@ const NewsSkeleton = ({ variant = 'default' }) => {
 // ========================================
 
 const SectionHeading = ({
-  eyebrow,
   title,
   icon: Icon,
   link,
   linkText = 'সব সংবাদ দেখুন'
 }) => (
-  <div className='flex items-end justify-between border-b border-[#202020]/20 pb-3 mb-6'>
-    <div>
-      <p className='flex items-center gap-2 text-[13px] sm:text-[15px] font-semibold tracking-[0.18em] text-[#34483C] uppercase mb-2'>
-        {Icon && <Icon size={13} />}
-        {eyebrow}
-      </p>
+  <div className='flex items-center justify-between border-b border-[#202020]/15 pb-4 mb-7'>
+    <div className='flex items-center gap-3 min-w-0'>
+      {Icon && <Icon size={22} className='text-[#34483C] shrink-0' />}
 
-      <h2 className='text-xl sm:text-2xl lg:text-3xl font-bold'>{title}</h2>
+      <h2 className='text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight'>
+        {title}
+      </h2>
     </div>
 
     {link && (
       <Link
         to={link}
-        className='flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#34483C] hover:underline shrink-0'
+        className='flex items-center gap-2 text-sm lg:text-base font-semibold text-[#34483C] hover:underline shrink-0'
       >
         <span className='hidden sm:inline'>{linkText}</span>
-        <FiArrowRight size={16} />
+        <FiArrowRight size={18} />
       </Link>
     )}
   </div>
@@ -116,9 +177,9 @@ const SectionHeading = ({
 
 const EmptyNews = ({ message = 'এই মুহূর্তে কোনো সংবাদ পাওয়া যায়নি।' }) => (
   <div className='bg-[#F8F7F4] border border-[#202020]/5 py-12 px-5 text-center'>
-    <FiSearch size={25} className='mx-auto mb-3 text-[#34483C]/40' />
+    <FiSearch size={27} className='mx-auto mb-3 text-[#34483C]/40' />
 
-    <p className='text-sm text-[#202020]/60'>{message}</p>
+    <p className='text-base text-[#202020]/60'>{message}</p>
   </div>
 )
 
@@ -128,7 +189,6 @@ const EmptyNews = ({ message = 'এই মুহূর্তে কোনো স
 
 const NewsSection = ({
   title,
-  eyebrow,
   icon,
   news,
   loading,
@@ -136,19 +196,18 @@ const NewsSection = ({
   columns = 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
   limit = 4
 }) => {
-  const items = news.slice(0, limit)
+  const items = uniqueNews(news).slice(0, limit)
 
   return (
-    <section className='mb-14'>
+    <section className='mb-16'>
       <SectionHeading
-        eyebrow={eyebrow}
         title={title}
         icon={icon}
         link={category ? `/category/${category}` : undefined}
       />
 
       {loading ? (
-        <div className={`grid ${columns} gap-6`}>
+        <div className={`grid ${columns} gap-7 lg:gap-8`}>
           {Array.from({ length: limit }).map((_, index) => (
             <NewsSkeleton key={index} />
           ))}
@@ -156,7 +215,7 @@ const NewsSection = ({
       ) : items.length === 0 ? (
         <EmptyNews />
       ) : (
-        <div className={`grid ${columns} gap-6`}>
+        <div className={`grid ${columns} gap-7 lg:gap-8`}>
           {items.map(item => (
             <NewsCard key={item._id} news={item} />
           ))}
@@ -174,25 +233,21 @@ const CATEGORY_SECTIONS = [
   {
     category: 'politics',
     title: 'রাজনীতি',
-    eyebrow: 'রাজনৈতিক সংবাদ',
     icon: FiActivity
   },
   {
     category: 'economy',
     title: 'অর্থনীতি',
-    eyebrow: 'অর্থনীতি ও ব্যবসা',
     icon: FiTrendingUp
   },
   {
     category: 'international',
     title: 'আন্তর্জাতিক',
-    eyebrow: 'বিশ্ব সংবাদ',
     icon: FiGlobe
   },
   {
     category: 'sports',
     title: 'খেলাধুলা',
-    eyebrow: 'খেলার মাঠের সংবাদ',
     icon: FiActivity
   }
 ]
@@ -233,38 +288,57 @@ const Home = () => {
 
           if (!active) return
 
-          setLatestNews(getNewsArray(response))
+          setLatestNews(uniqueNews(getNewsArray(response)))
+
           setFeaturedNews([])
           setTrendingNews([])
           setCategoryNews({})
+
           return
         }
 
         const results = await Promise.allSettled([
           newsAPI.getFeatured(4),
-          newsAPI.getAll({ limit: 8 }),
-          newsAPI.getTrending(5)
+          newsAPI.getAll({
+            limit: 30,
+            sort: 'latest'
+          }),
+          newsAPI.getTrending(20)
         ])
 
         if (!active) return
 
-        setFeaturedNews(
+        const featured =
           results[0].status === 'fulfilled'
-            ? getNewsArray(results[0].value)
+            ? uniqueNews(getNewsArray(results[0].value))
             : []
-        )
 
-        setLatestNews(
+        const allLatest =
           results[1].status === 'fulfilled'
-            ? getNewsArray(results[1].value)
+            ? uniqueNews(getNewsArray(results[1].value))
             : []
-        )
 
-        setTrendingNews(
+        const allTrending =
           results[2].status === 'fulfilled'
-            ? getNewsArray(results[2].value)
+            ? uniqueNews(getNewsArray(results[2].value))
             : []
-        )
+
+        // Exclude Featured from Latest
+        const featuredIds = featured.map(news => String(news._id))
+
+        const filteredLatest = filterNews(allLatest, featuredIds).slice(0, 8)
+
+        // Exclude Featured and Latest from Trending
+        const latestIds = filteredLatest.map(news => String(news._id))
+
+        const filteredTrending = filterNews(allTrending, [
+          ...featuredIds,
+          ...latestIds
+        ]).slice(0, 5)
+
+        setFeaturedNews(featured)
+        setLatestNews(filteredLatest)
+        setTrendingNews(filteredTrending)
       } catch (error) {
         console.error('Home news error:', error)
       } finally {
@@ -304,7 +378,7 @@ const Home = () => {
 
             return {
               category: section.category,
-              news: getNewsArray(response)
+              news: uniqueNews(getNewsArray(response))
             }
           } catch (error) {
             console.error(`Failed to load ${section.category}:`, error)
@@ -342,20 +416,16 @@ const Home = () => {
 
   if (searchQuery) {
     return (
-      <main className='min-h-screen bg-[#E4E1DC] text-[#202020]'>
-        <div className='max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-10'>
-          <SectionHeading
-            eyebrow='অনুসন্ধান'
-            title='অনুসন্ধানের ফলাফল'
-            icon={FiSearch}
-          />
+      <main className='min-h-screen bg-white text-[#202020]'>
+        <div className='max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14'>
+          <SectionHeading title='অনুসন্ধানের ফলাফল' icon={FiSearch} />
 
-          <p className='text-sm text-[#202020]/60 mb-8'>
+          <p className='text-base lg:text-lg text-[#202020]/60 mb-9'>
             "{searchQuery}" এর জন্য পাওয়া সংবাদসমূহ
           </p>
 
           {loading ? (
-            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
+            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7'>
               {Array.from({ length: 6 }).map((_, index) => (
                 <NewsSkeleton key={index} />
               ))}
@@ -363,7 +433,7 @@ const Home = () => {
           ) : latestNews.length === 0 ? (
             <EmptyNews message='কোনো সংবাদ পাওয়া যায়নি। অন্য শব্দ দিয়ে আবার অনুসন্ধান করুন।' />
           ) : (
-            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
+            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8'>
               {latestNews.map(news => (
                 <NewsCard key={news._id} news={news} />
               ))}
@@ -379,18 +449,15 @@ const Home = () => {
   // ======================================
 
   return (
-    <main className='min-h-screen bg-[#E4E1DC] text-[#202020]'>
-      <div className='max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12'>
+    <main className='min-h-screen bg-white text-[#202020]'>
+      <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12'>
+        {' '}
         {/* Featured News */}
-        <section className='mb-16'>
-          <SectionHeading
-            eyebrow='সম্পাদকের পছন্দ'
-            title='প্রধান সংবাদ'
-            icon={FiLayers}
-          />
+        <section className='mb-12 lg:mb-14'>
+          <SectionHeading title='প্রধান সংবাদ' icon={FiLayers} />
 
           {loading ? (
-            <div className='grid grid-cols-1 lg:grid-cols-5 gap-7'>
+            <div className='grid grid-cols-1 lg:grid-cols-5 gap-7 lg:gap-9'>
               <div className='lg:col-span-3'>
                 <NewsSkeleton variant='featured' />
               </div>
@@ -404,13 +471,11 @@ const Home = () => {
           ) : featuredNews.length === 0 ? (
             <EmptyNews message='কোনো প্রধান সংবাদ পাওয়া যায়নি।' />
           ) : (
-            <div className='grid grid-cols-1 lg:grid-cols-5 gap-7'>
-              {/* Main Featured */}
+            <div className='grid grid-cols-1 lg:grid-cols-5 gap-7 lg:gap-9'>
               <div className='lg:col-span-3'>
                 <NewsCard news={featuredNews[0]} variant='featured' />
               </div>
 
-              {/* Secondary Featured */}
               <div className='lg:col-span-2 flex flex-col gap-5'>
                 {featuredNews.slice(1).map(news => (
                   <div
@@ -424,19 +489,19 @@ const Home = () => {
             </div>
           )}
         </section>
-
+        {/* Advertisement 1 */}
+        <div className='mb-12 lg:mb-14'>
+          <Advertisement ad={advertisements[0]} />
+        </div>
         {/* Latest and Trending */}
-        <div className='grid grid-cols-1 lg:grid-cols-12 gap-10 mb-16'>
-          {/* Latest */}
-          <section className='lg:col-span-8'>
-            <SectionHeading
-              eyebrow='সর্বশেষ আপডেট'
-              title='সর্বশেষ সংবাদ'
-              icon={FiClock}
-            />
+        <div className='grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 mb-16'>
+          {/* Latest News */}
+
+          <section className='lg:col-span-8 min-w-0'>
+            <SectionHeading title='সর্বশেষ সংবাদ' icon={FiClock} />
 
             {loading ? (
-              <div className='grid grid-cols-1 sm:grid-cols-2 gap-6'>
+              <div className='grid grid-cols-1 sm:grid-cols-2 gap-7'>
                 {Array.from({ length: 6 }).map((_, index) => (
                   <NewsSkeleton key={index} />
                 ))}
@@ -444,24 +509,26 @@ const Home = () => {
             ) : latestNews.length === 0 ? (
               <EmptyNews />
             ) : (
-              <div className='grid grid-cols-1 sm:grid-cols-2 gap-6'>
+              <div className='grid grid-cols-1 sm:grid-cols-2 gap-7 lg:gap-8'>
                 {latestNews.map(news => (
                   <NewsCard key={news._id} news={news} />
                 ))}
               </div>
             )}
+            {/* Advertisement 2 */}
+
+            <div className='mt-7'>
+              <Advertisement ad={advertisements[1]} />
+            </div>
           </section>
 
-          {/* Trending */}
-          <aside className='lg:col-span-4'>
-            <div className='sticky top-24'>
-              <SectionHeading
-                eyebrow='পাঠকপ্রিয়'
-                title='জনপ্রিয় সংবাদ'
-                icon={FiTrendingUp}
-              />
+          {/* Trending News */}
 
-              <div className='bg-[#F8F7F4] border border-[#202020]/5 p-5 sm:p-6'>
+          <aside className='lg:col-span-4 min-w-0'>
+            <div className='lg:sticky lg:top-24'>
+              <SectionHeading title='জনপ্রিয় সংবাদ' icon={FiTrendingUp} />
+
+              <div className='bg-[#fff] border border-[#202020]/5 p-5 sm:p-6'>
                 {loading ? (
                   <div className='space-y-6'>
                     {Array.from({ length: 5 }).map((_, index) => (
@@ -477,8 +544,13 @@ const Home = () => {
                         key={news._id}
                         className='flex gap-4 py-5 first:pt-0 last:pb-0'
                       >
-                        <span className='text-3xl font-bold text-[#34483C]/35 leading-none'>
-                          {toBanglaNumber(String(index + 1).padStart(2, '0'))}
+                        <span className='text-3xl lg:text-4xl font-bold text-[#34483C]/35 leading-none shrink-0'>
+                          {String(index + 1)
+                            .padStart(2, '0')
+                            .replace(
+                              /[0-9]/g,
+                              digit => '০১২৩৪৫৬৭৮৯'[Number(digit)]
+                            )}
                         </span>
 
                         <div className='flex-1 min-w-0'>
@@ -491,16 +563,13 @@ const Home = () => {
               </div>
 
               {/* Editorial Box */}
-              <div className='mt-7 bg-[#34483C] text-white p-7'>
-                <p className='text-[10px] tracking-[0.2em] uppercase text-white/55 mb-4'>
-                  খবরনামা সম্পাদকীয়
-                </p>
 
-                <h3 className='text-xl sm:text-2xl font-bold leading-snug mb-3 text-[#fff]'>
+              <div className='mt-7 bg-[#34483C] text-white p-7 lg:p-8'>
+                <h3 className='text-2xl lg:text-3xl font-bold leading-snug mb-4 text-white'>
                   খবরের গভীরে, সত্যের সন্ধানে।
                 </h3>
 
-                <p className='text-sm text-white/70 leading-relaxed'>
+                <p className='text-base text-white/75 leading-relaxed'>
                   দেশ ও বিশ্বের গুরুত্বপূর্ণ সংবাদ জানতে নিয়মিত চোখ রাখুন
                   খবরনামায়।
                 </p>
@@ -508,13 +577,11 @@ const Home = () => {
             </div>
           </aside>
         </div>
-
         {/* Category News Sections */}
         {CATEGORY_SECTIONS.map(section => (
           <NewsSection
             key={section.category}
             title={section.title}
-            eyebrow={section.eyebrow}
             icon={section.icon}
             category={section.category}
             news={categoryNews[section.category] || []}
@@ -522,30 +589,29 @@ const Home = () => {
             limit={4}
           />
         ))}
-
+        {/* Advertisement 3 */}
+        <div className='mb-14 lg:mb-16'>
+          <Advertisement ad={advertisements[2]} />
+        </div>
         {/* More News Categories */}
         <section className='mb-14'>
-          <div className='bg-[#34483C] text-white p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6'>
+          <div className='bg-[#34483C] text-white p-7 sm:p-10 lg:p-12 flex flex-col md:flex-row md:items-center justify-between gap-7'>
             <div>
-              <p className='text-[10px] tracking-[0.2em] uppercase text-white/55 mb-3'>
-                আরও বিভাগ
-              </p>
-
-              <h2 className='text-2xl sm:text-3xl font-bold mb-2 text-[#fff]'>
+              <h2 className='text-2xl sm:text-3xl lg:text-4xl font-bold mb-3 text-white'>
                 আরও সংবাদ পড়ুন
               </h2>
 
-              <p className='text-sm text-white/65'>
+              <p className='text-base lg:text-lg text-white/70'>
                 আপনার পছন্দের বিভাগ থেকে সর্বশেষ সংবাদ জেনে নিন।
               </p>
             </div>
 
             <Link
               to='/category/national'
-              className='inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#F8F7F4] text-[#34483C] text-sm font-bold hover:bg-white transition-colors'
+              className='inline-flex items-center justify-center gap-3 px-7 py-4 bg-[#F8F7F4] text-[#34483C] text-base font-bold hover:bg-white transition-colors shrink-0'
             >
               সব সংবাদ দেখুন
-              <FiArrowRight size={17} />
+              <FiArrowRight size={19} />
             </Link>
           </div>
         </section>

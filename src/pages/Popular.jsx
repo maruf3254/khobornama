@@ -130,7 +130,7 @@ const Popular = () => {
   }
 
   return (
-    <main className='min-h-screen bg-[#E4E1DC] text-[#202020]'>
+    <main className='min-h-screen bg-[#FFF] text-[#202020]'>
       <div className='max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12'>
         {/* Breadcrumb */}
         <div className='flex items-center gap-2 text-sm text-[#77736d] mb-6'>

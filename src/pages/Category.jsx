@@ -92,7 +92,7 @@ const Category = () => {
 
   return (
     <main
-      className='min-h-screen bg-[#E4E1DC] py-8 md:py-12'
+      className='min-h-screen bg-[#FFF] py-8 md:py-12'
       style={{ fontFamily: "'Hind Siliguri', sans-serif" }}
     >
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
@@ -151,7 +151,7 @@ const Category = () => {
           </div>
         ) : news.length === 0 ? (
           <div className='bg-[#F8F7F4] border border-[#202020]/10 rounded-xl py-20 px-5 text-center'>
-            <div className='w-16 h-16 mx-auto rounded-full bg-[#E4E1DC] flex items-center justify-center mb-5'>
+            <div className='w-16 h-16 mx-auto rounded-full bg-[#FFF] flex items-center justify-center mb-5'>
               <Newspaper size={28} className='text-[#34483C]' />
             </div>
 

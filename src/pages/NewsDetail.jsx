@@ -66,7 +66,7 @@
 
 // const ArticleSkeleton = () => {
 //   return (
-//     <main className='min-h-screen bg-[#E4E1DC] text-[#202020]'>
+//     <main className='min-h-screen bg-[#FFF] text-[#202020]'>
 //       <div className='border-b border-[#202020]/10'>
 //         <div className='max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8'>
 //           <div className='flex items-center justify-between py-4'>
@@ -177,7 +177,7 @@
 
 //           <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7'>
 //             {[1, 2, 3].map(item => (
-//               <div key={item} className='bg-[#F8F7F4] p-3'>
+//               <div key={item} className='bg-[#FFF] p-3'>
 //                 <div className='aspect-[16/9] bg-[#202020]/10 rounded-sm animate-pulse' />
 
 //                 <div className='mt-4 space-y-3'>
@@ -340,7 +340,7 @@
 //   const formattedDate = formatBanglaDate(news.publishedAt)
 
 //   return (
-//     <main className='bg-[#E4E1DC] min-h-screen text-[#202020]'>
+//     <main className='bg-[#FFF] min-h-screen text-[#202020]'>
 //       {/* উপরের অংশ */}
 //       <div className='border-b border-[#202020]/10'>
 //         <div className='max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8'>
@@ -436,7 +436,7 @@
 //           {/* প্রধান ছবি */}
 //           {news.image && (
 //             <figure className='mt-8 sm:mt-10'>
-//               <div className='overflow-hidden bg-[#F8F7F4]'>
+//               <div className='overflow-hidden bg-[#FFF]'>
 //                 <img
 //                   src={news.image}
 //                   alt={news.title}
@@ -461,7 +461,7 @@
 //                 className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold transition-all ${
 //                   isLiked
 //                     ? 'bg-[#34483C] text-white'
-//                     : 'bg-[#F8F7F4] text-[#202020] hover:bg-[#34483C] hover:text-white'
+//                     : 'bg-[#FFF] text-[#202020] hover:bg-[#34483C] hover:text-white'
 //                 }`}
 //               >
 //                 <FiHeart className={isLiked ? 'fill-current' : ''} />
@@ -476,7 +476,7 @@
 //                 className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold transition-all ${
 //                   isFavorited
 //                     ? 'bg-[#34483C] text-white'
-//                     : 'bg-[#F8F7F4] text-[#202020] hover:bg-[#34483C] hover:text-white'
+//                     : 'bg-[#FFF] text-[#202020] hover:bg-[#34483C] hover:text-white'
 //                 }`}
 //               >
 //                 {isFavorited ? <FiCheck /> : <FiBookmark />}
@@ -529,7 +529,7 @@
 //                 {news.tags.map((tag, index) => (
 //                   <span
 //                     key={index}
-//                     className='px-4 py-2 bg-[#F8F7F4] text-sm text-gray-600 hover:bg-[#34483C] hover:text-white transition-colors'
+//                     className='px-4 py-2 bg-[#FFF] text-sm text-gray-600 hover:bg-[#34483C] hover:text-white transition-colors'
 //                   >
 //                     #{tag}
 //                   </span>
@@ -671,7 +671,7 @@ const formatBanglaDate = date => {
 
 const ArticleSkeleton = () => {
   return (
-    <main className='min-h-screen bg-[#E4E1DC] text-[#202020]'>
+    <main className='min-h-screen bg-[#FFF] text-[#202020]'>
       <div className='border-b border-[#202020]/10'>
         <div className='max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8'>
           <div className='flex items-center justify-between py-4'>
@@ -782,7 +782,7 @@ const ArticleSkeleton = () => {
 
           <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7'>
             {[1, 2, 3].map(item => (
-              <div key={item} className='bg-[#F8F7F4] p-3'>
+              <div key={item} className='bg-[#FFF] p-3'>
                 <div className='aspect-[16/9] bg-[#202020]/10 rounded-sm animate-pulse' />
 
                 <div className='mt-4 space-y-3'>
@@ -960,7 +960,7 @@ const NewsDetail = () => {
   const formattedDate = formatBanglaDate(news.publishedAt)
 
   return (
-    <main className='bg-[#E4E1DC] min-h-screen text-[#202020]'>
+    <main className='bg-[#FFF] min-h-screen text-[#202020]'>
       {/* উপরের অংশ */}
       <div className='border-b border-[#202020]/10'>
         <div className='max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8'>
@@ -1057,7 +1057,7 @@ const NewsDetail = () => {
             {/* প্রধান ছবি */}
             {news.image && (
               <figure className='mt-8 sm:mt-10'>
-                <div className='overflow-hidden bg-[#F8F7F4]'>
+                <div className='overflow-hidden bg-[#FFF]'>
                   <img
                     src={news.image}
                     alt={news.title}
@@ -1082,7 +1082,7 @@ const NewsDetail = () => {
                 className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold transition-all ${
                   isLiked
                     ? 'bg-[#34483C] text-white'
-                    : 'bg-[#F8F7F4] text-[#202020] hover:bg-[#34483C] hover:text-white'
+                    : 'bg-[#FFF] text-[#202020] hover:bg-[#34483C] hover:text-white'
                 }`}
               >
                 <FiHeart className={isLiked ? 'fill-current' : ''} />
@@ -1097,7 +1097,7 @@ const NewsDetail = () => {
                 className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold transition-all ${
                   isFavorited
                     ? 'bg-[#34483C] text-white'
-                    : 'bg-[#F8F7F4] text-[#202020] hover:bg-[#34483C] hover:text-white'
+                    : 'bg-[#FFF] text-[#202020] hover:bg-[#34483C] hover:text-white'
                 }`}
               >
                 {isFavorited ? <FiCheck /> : <FiBookmark />}
@@ -1150,7 +1150,7 @@ const NewsDetail = () => {
                   {news.tags.map((tag, index) => (
                     <span
                       key={index}
-                      className='px-4 py-2 bg-[#F8F7F4] text-sm text-gray-600 hover:bg-[#34483C] hover:text-white transition-colors'
+                      className='px-4 py-2 bg-[#FFF] text-sm text-gray-600 hover:bg-[#34483C] hover:text-white transition-colors'
                     >
                       #{tag}
                     </span>
@@ -1187,7 +1187,7 @@ const NewsDetail = () => {
             {/* Xisly Advertisement */}
             <section
               aria-label='বিজ্ঞাপন'
-              className='bg-[#F8F7F4] border border-[#202020]/10 p-3'
+              className='bg-[#FFF] border border-[#202020]/10 p-3'
             >
               <div className='flex items-center justify-between mb-2'>
                 <span className='text-[10px] tracking-[0.18em] font-semibold text-[#77736D]'>
@@ -1215,7 +1215,7 @@ const NewsDetail = () => {
             </section>
 
             {/* সর্বশেষ সংবাদ */}
-            <section className='bg-[#F8F7F4] border border-[#202020]/10 p-4 sm:p-5'>
+            <section className='bg-[#FFF] border border-[#202020]/10 p-4 sm:p-5'>
               <div className='flex items-center justify-between gap-3 pb-3 mb-2 border-b border-[#202020]/15'>
                 <div>
                   {/* <p className='text-[10px] tracking-[0.18em] font-bold text-[#34483C] mb-1'>
@@ -1257,7 +1257,7 @@ const NewsDetail = () => {
                           src={item.image}
                           alt=''
                           loading='lazy'
-                          className='w-[76px] h-[62px] object-cover shrink-0 bg-[#E4E1DC]'
+                          className='w-[76px] h-[62px] object-cover shrink-0 bg-[#FFF]'
                         />
                       )}
                     </Link>

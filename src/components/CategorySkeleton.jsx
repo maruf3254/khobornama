@@ -2,7 +2,7 @@
 const CategorySkeleton = () => {
   return (
     <div
-      className="min-h-screen bg-[#E4E1DC] py-8 md:py-12 animate-pulse"
+      className="min-h-screen bg-[#FFF] py-8 md:py-12 animate-pulse"
       style={{ fontFamily: "'Hind Siliguri', sans-serif" }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -372,10 +372,10 @@ const Navbar = () => {
           TOP INFORMATION BAR
       ========================================= */}
 
-      <div className='hidden md:block bg-[#202020] text-[#E4E1DC]'>
+      <div className='hidden md:block bg-[#202020] text-[#FFF]'>
         <div className='max-w-screen-xl mx-auto px-5 lg:px-8'>
           <div className='h-9 flex items-center justify-between'>
-            <div className='flex items-center gap-2 text-[12px] text-[#E4E1DC]/75'>
+            <div className='flex items-center gap-2 text-[12px] text-[#FFF]/75'>
               <FiCalendar size={13} className='text-[#A9B7AA]' />
 
               <span>{dates.english}</span>
@@ -400,7 +400,7 @@ const Navbar = () => {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className='text-[12px] text-[#E4E1DC]/75 hover:text-white transition-colors'
+                  className='text-[12px] text-[#FFF]/75 hover:text-white transition-colors'
                 >
                   {item.name}
                 </Link>
@@ -414,7 +414,7 @@ const Navbar = () => {
           MASTHEAD
       ========================================= */}
 
-      <div className='hidden md:block bg-[#E4E1DC]'>
+      <div className='hidden md:block bg-[#FFF]'>
         <div className='max-w-screen-xl mx-auto px-5 lg:px-8'>
           <div className='h-[100px] flex items-center justify-between gap-10'>
             {/* Logo */}
@@ -444,7 +444,7 @@ const Navbar = () => {
                   onChange={e => setSearchQuery(e.target.value)}
                   placeholder='আপনার পছন্দের সংবাদ খুঁজুন...'
                   aria-label='সংবাদ খুঁজুন'
-                  className='w-full h-12 pl-11 pr-14 bg-[#F8F7F4] border border-[#202020]/10 text-sm text-[#202020] placeholder:text-[#202020]/40 outline-none focus:border-[#34483C] transition-colors'
+                  className='w-full h-12 pl-11 pr-14 bg-[#FFF] border border-[#202020]/10 text-sm text-[#202020] placeholder:text-[#202020]/40 outline-none focus:border-[#34483C] transition-colors'
                 />
 
                 <button
@@ -477,7 +477,7 @@ const Navbar = () => {
 
       <header
         ref={headerRef}
-        className={`sticky top-0 z-50 bg-[#F8F7F4] transition-shadow duration-300 ${
+        className={`sticky top-0 z-50 bg-[#FFF] transition-shadow duration-300 ${
           scrolled ? 'shadow-[0_4px_18px_rgba(32,32,32,0.10)]' : ''
         }`}
       >
@@ -507,7 +507,7 @@ const Navbar = () => {
                   className={`w-10 h-10 flex items-center justify-center transition-colors ${
                     searchOpen
                       ? 'bg-[#34483C] text-white'
-                      : 'text-[#202020] hover:bg-[#E4E1DC]'
+                      : 'text-[#202020] hover:bg-[#FFF]'
                   }`}
                 >
                   <FiSearch size={21} />
@@ -523,7 +523,7 @@ const Navbar = () => {
                   className={`w-10 h-10 flex items-center justify-center transition-colors ${
                     mobileOpen
                       ? 'bg-[#34483C] text-white'
-                      : 'bg-[#E4E1DC] text-[#202020]'
+                      : 'bg-[#FFF] text-[#202020]'
                   }`}
                 >
                   {mobileOpen ? <FiX size={22} /> : <FiMenu size={22} />}
@@ -540,7 +540,7 @@ const Navbar = () => {
         {searchOpen && (
           <div
             ref={searchRef}
-            className='md:hidden bg-[#F8F7F4] px-4 py-4 border-b border-[#202020]/10'
+            className='md:hidden bg-[#FFF] px-4 py-4 border-b border-[#202020]/10'
           >
             <form onSubmit={handleSearch} role='search'>
               <div className='relative'>
@@ -556,7 +556,7 @@ const Navbar = () => {
                   onChange={e => setSearchQuery(e.target.value)}
                   placeholder='আপনার পছন্দের সংবাদ খুঁজুন...'
                   aria-label='সংবাদ খুঁজুন'
-                  className='w-full h-12 pl-11 pr-4 bg-[#E4E1DC]/50 border border-[#202020]/10 text-sm outline-none focus:border-[#34483C] transition-colors'
+                  className='w-full h-12 pl-11 pr-4 bg-[#FFF]/50 border border-[#202020]/10 text-sm outline-none focus:border-[#34483C] transition-colors'
                 />
               </div>
             </form>
@@ -644,7 +644,7 @@ const Navbar = () => {
                 </button>
 
                 {moreOpen && (
-                  <div className='absolute right-0 top-full w-56 bg-[#F8F7F4] border border-[#202020]/10 shadow-xl z-[60] py-2'>
+                  <div className='absolute right-0 top-full w-56 bg-[#FFF] border border-[#202020]/10 shadow-xl z-[60] py-2'>
                     <p className='px-4 py-2 text-[10px] tracking-[0.2em] text-[#34483C] font-bold'>
                       অন্যান্য বিভাগ
                     </p>
@@ -657,8 +657,8 @@ const Navbar = () => {
                         className={({ isActive }) =>
                           `block px-4 py-2.5 text-sm transition-colors ${
                             isActive
-                              ? 'bg-[#E4E1DC] text-[#34483C] font-bold'
-                              : 'text-[#202020] hover:bg-[#E4E1DC] hover:text-[#34483C]'
+                              ? 'bg-[#FFF] text-[#34483C] font-bold'
+                              : 'text-[#202020] hover:bg-[#FFF] hover:text-[#34483C]'
                           }`
                         }
                       >
@@ -679,11 +679,11 @@ const Navbar = () => {
         {mobileOpen && (
           <div
             id='mobile-navigation'
-            className='md:hidden absolute top-full left-0 right-0 w-full bg-[#F8F7F4] border-t border-[#202020]/10 shadow-xl max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain z-[55]'
+            className='md:hidden absolute top-full left-0 right-0 w-full bg-[#FFF] border-t border-[#202020]/10 shadow-xl max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain z-[55]'
           >
             {/* Date */}
 
-            <div className='px-5 py-2.5 bg-[#202020] text-[#E4E1DC]'>
+            <div className='px-5 py-2.5 bg-[#202020] text-[#FFF]'>
               <div className='flex items-center gap-2 text-[11px]'>
                 <FiCalendar size={13} className='text-[#A9B7AA] shrink-0' />
                 <span>{dates.english}</span>
@@ -710,7 +710,7 @@ const Navbar = () => {
                     `flex items-center justify-center gap-1.5 py-4 text-sm font-semibold border-r last:border-r-0 border-[#202020]/10 transition-colors ${
                       isActive
                         ? 'bg-[#34483C] text-white'
-                        : 'text-[#202020] hover:bg-[#E4E1DC]'
+                        : 'text-[#202020] hover:bg-[#FFF]'
                     }`
                   }
                 >
@@ -753,7 +753,7 @@ const Navbar = () => {
             </div>
 
             {/* Utility Links */}
-            <div className='px-5 py-5 bg-[#E4E1DC]/60 border-t border-[#202020]/10'>
+            <div className='px-5 py-5 bg-[#FFF]/60 border-t border-[#202020]/10'>
               <p className='text-xs font-bold text-[#34483C] mb-4'>খবরনামা</p>
 
               <div className='grid grid-cols-2 gap-y-4 gap-x-5'>
@@ -790,7 +790,7 @@ const Navbar = () => {
         >
           {/* Mobile Account Menu */}
           {accountDockOpen && (
-            <div className='absolute bottom-14 right-0 w-52 bg-[#F8F7F4] border border-[#202020]/10 shadow-xl rounded-sm overflow-hidden md:hidden'>
+            <div className='absolute bottom-14 right-0 w-52 bg-[#fff] border border-[#202020]/10 shadow-xl rounded-sm overflow-hidden md:hidden'>
               {/* User Information */}
               <div className='px-4 py-3 bg-[#202020]'>
                 <p className='text-sm text-white font-semibold truncate'>
@@ -806,7 +806,7 @@ const Navbar = () => {
               <Link
                 to='/profile'
                 onClick={() => setAccountDockOpen(false)}
-                className='flex items-center gap-3 px-4 py-3 text-sm text-[#202020] hover:bg-[#E4E1DC] transition-colors'
+                className='flex items-center gap-3 px-4 py-3 text-sm text-[#202020] hover:bg-[#FFF] transition-colors'
               >
                 <FiUser size={16} />
                 আমার প্রোফাইল
@@ -816,7 +816,7 @@ const Navbar = () => {
               <Link
                 to={dashboardPath}
                 onClick={() => setAccountDockOpen(false)}
-                className='flex items-center gap-3 px-4 py-3 text-sm text-[#34483C] hover:bg-[#E4E1DC] transition-colors'
+                className='flex items-center gap-3 px-4 py-3 text-sm text-[#34483C] hover:bg-[#FFF] transition-colors'
               >
                 <FiSettings size={16} />
                 {dashboardLabel}
