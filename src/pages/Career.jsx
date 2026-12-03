@@ -22,8 +22,8 @@ import {
 
 const BRAND = {
   primary: '#202020',
-  background: '#E4E1DC',
-  surface: '#F8F7F4',
+  background: '#fff',
+  surface: '#fff',
   accent: '#34483C'
 }
 

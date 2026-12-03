@@ -87,7 +87,7 @@ const Advertisement = ({ ad, className = '' }) => (
       src={ad.image}
       alt={ad.alt}
       loading='lazy'
-      className='block w-full h-auto aspect-[8/1] object-cover hover:opacity-95 transition-opacity duration-300'
+      className='block w-full h-auto object-contain hover:opacity-95 transition-opacity duration-300'
     />
   </a>
 )
@@ -517,7 +517,7 @@ const Home = () => {
             )}
             {/* Advertisement 2 */}
 
-            <div className='mt-7'>
+            <div className='mt-4'>
               <Advertisement ad={advertisements[1]} />
             </div>
           </section>
