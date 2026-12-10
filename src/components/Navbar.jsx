@@ -28,6 +28,11 @@ const categories = [
   { name: 'খেলা', slug: 'sports' },
   { name: 'ধর্ম', slug: 'religion' },
   { name: 'স্বাস্থ্য', slug: 'health' },
+  { name: 'শিক্ষা ও শিক্ষাঙ্গন', slug: 'education' },
+  { name: 'বিনোদন', slug: 'entertainment' },
+  { name: 'কৃষি', slug: 'agriculture' },
+  { name: 'প্রবাস', slug: 'expatriates' },
+  { name: 'লাইফস্টাইল', slug: 'lifestyle' },
   { name: 'ভিডিও', slug: 'video' },
   { name: 'কলাম', slug: 'column' },
   { name: 'ফিচার', slug: 'feature' },
@@ -352,18 +357,18 @@ const Navbar = () => {
 
   // Main navigation styles
   const primaryClass = ({ isActive }) =>
-    `relative h-full flex items-center whitespace-nowrap text-[16px] lg:text-[17px] font-semibold transition-colors duration-200 ${
+    `relative h-full flex items-center whitespace-nowrap text-[16px] lg:text-[17px] font-semibold transition-all duration-200 ${
       isActive
         ? 'text-[#34483C] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[3px] after:bg-[#34483C]'
-        : 'text-[#202020]/75 hover:text-[#34483C]'
+        : 'text-[#202020]/75 hover:text-[#34483C] hover:bg-[#34483C]/5'
     }`
 
   // Category navigation styles
   const categoryClass = ({ isActive }) =>
-    `relative h-full flex items-center whitespace-nowrap text-[16px] font-medium transition-colors duration-200 ${
+    `relative h-full flex items-center whitespace-nowrap text-[16px] font-medium transition-all duration-200 ${
       isActive
         ? 'text-[#34483C] font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[3px] after:bg-[#34483C]'
-        : 'text-[#202020]/70 hover:text-[#34483C]'
+        : 'text-[#202020]/70 hover:text-[#34483C] hover:bg-[#34483C]/5'
     }`
 
   return (
@@ -460,11 +465,11 @@ const Navbar = () => {
             {/* Editorial Text */}
             <div className='hidden lg:block text-right shrink-0'>
               <p className='text-[11px] tracking-[0.15em] text-[#34483C] font-semibold'>
-                সংবাদ ও সম্পাদকীয়
+                খবরনামা
               </p>
 
               <p className='text-[12px] text-[#202020]/55 mt-1'>
-                সত্যের পক্ষে, সংবাদের সঙ্গে
+                সময়ের সত্য কথন
               </p>
             </div>
           </div>
@@ -628,10 +633,10 @@ const Navbar = () => {
                   onClick={() => setMoreOpen(prev => !prev)}
                   aria-expanded={moreOpen}
                   aria-haspopup='true'
-                  className={`h-full flex items-center gap-1.5 text-sm transition-colors ${
+                  className={`h-full flex items-center gap-1.5 text-sm px-2 transition-all duration-200 ${
                     isMoreActive || moreOpen
-                      ? 'text-[#34483C] font-bold'
-                      : 'text-[#202020]/75 hover:text-[#34483C]'
+                      ? 'text-[#34483C] font-bold bg-[#34483C]/5'
+                      : 'text-[#202020]/75 hover:text-[#34483C] hover:bg-[#34483C]/5'
                   }`}
                 >
                   আরও
@@ -655,10 +660,10 @@ const Navbar = () => {
                         to={`/category/${category.slug}`}
                         onClick={() => setMoreOpen(false)}
                         className={({ isActive }) =>
-                          `block px-4 py-2.5 text-sm transition-colors ${
+                          `block px-4 py-2.5 text-sm transition-all duration-200 ${
                             isActive
-                              ? 'bg-[#FFF] text-[#34483C] font-bold'
-                              : 'text-[#202020] hover:bg-[#FFF] hover:text-[#34483C]'
+                              ? 'bg-[#34483C]/10 text-[#34483C] font-bold border-l-[3px] border-[#34483C]'
+                              : 'text-[#202020] hover:bg-[#34483C]/5 hover:text-[#34483C] hover:pl-5'
                           }`
                         }
                       >
@@ -739,10 +744,10 @@ const Navbar = () => {
                     to={`/category/${category.slug}`}
                     onClick={closeMenus}
                     className={({ isActive }) =>
-                      `py-3 text-sm border-b border-[#202020]/10 transition-colors ${
+                      `py-3 text-sm border-b border-[#202020]/10 transition-all duration-200 ${
                         isActive
-                          ? 'text-[#34483C] font-bold'
-                          : 'text-[#202020]/80 hover:text-[#34483C]'
+                          ? 'text-[#34483C] font-bold bg-[#34483C]/5 pl-2 border-l-2 border-l-[#34483C]'
+                          : 'text-[#202020]/80 hover:text-[#34483C] hover:bg-[#34483C]/5'
                       }`
                     }
                   >

@@ -35,6 +35,11 @@ const CATEGORIES = [
   { value: 'opinion', label: 'মতামত' },
   { value: 'literature', label: 'সাহিত্য' },
   { value: 'law', label: 'আইন ও আদালত' },
+  { value: 'education', label: 'শিক্ষা ও শিক্ষাঙ্গন' },
+  { value: 'entertainment', label: 'বিনোদন' },
+  { value: 'agriculture', label: 'কৃষি' },
+  { value: 'expatriates', label: 'প্রবাস' },
+  { value: 'lifestyle', label: 'লাইফস্টাইল' },
   { value: 'others', label: 'অন্যান্য' }
 ]
 

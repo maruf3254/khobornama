@@ -68,26 +68,27 @@ const Popular = () => {
 
       try {
         // Same fetching pattern as Home page
-        const [featuredRes, latestRes, trendingRes] = await Promise.all([
+        const [featuredRes, popularRes, trendingRes] = await Promise.all([
           newsAPI.getFeatured(3),
-          newsAPI.getAll({
+
+          newsAPI.getPopular({
             page,
             limit: LIMIT
           }),
+
           newsAPI.getTrending(5)
         ])
-
         if (!isMounted) return
 
         const featured = featuredRes.data.data || []
-        const latest = latestRes.data.data || []
+        const popular = popularRes.data.data || []
         const trending = trendingRes.data.data || []
 
         setFeaturedNews(featured)
-        setNews(latest)
+        setNews(popular)
         setTrendingNews(trending)
 
-        setTotalPages(latestRes.data.totalPages || 1)
+        setTotalPages(popularRes.data.totalPages || 1)
       } catch (err) {
         console.error('Error fetching popular news:', err)
 
@@ -133,7 +134,7 @@ const Popular = () => {
     <main className='min-h-screen bg-[#FFF] text-[#202020]'>
       <div className='max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12'>
         {/* Breadcrumb */}
-        <div className='flex items-center gap-2 text-sm text-[#77736d] mb-6'>
+        {/* <div className='flex items-center gap-2 text-sm text-[#77736d] mb-6'>
           <Link to='/' className='hover:text-[#34483C] transition-colors'>
             প্রচ্ছদ
           </Link>
@@ -141,7 +142,7 @@ const Popular = () => {
           <ChevronRight size={15} />
 
           <span className='text-[#202020] font-medium'>জনপ্রিয় সংবাদ</span>
-        </div>
+        </div> */}
 
         {/* Page Header */}
         <div className='flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-8 md:mb-10'>
@@ -171,7 +172,7 @@ const Popular = () => {
         </div>
 
         {/* Section Label */}
-        <div className='flex items-center gap-3 border-b border-[#202020]/20 pb-4 mb-7'>
+        {/* <div className='flex items-center gap-3 border-b border-[#202020]/20 pb-4 mb-7'>
           <div className='w-9 h-9 bg-[#34483C] text-white flex items-center justify-center'>
             <TrendingUp size={19} />
           </div>
@@ -181,7 +182,7 @@ const Popular = () => {
 
             <p className='text-xs text-[#202020]/50'>Most Popular Stories</p>
           </div>
-        </div>
+        </div> */}
 
         {/* Loading */}
         {loading && <PopularSkeleton />}

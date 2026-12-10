@@ -59,6 +59,11 @@ const CATEGORIES = [
   { value: 'opinion', label: 'Opinion', bn: 'মতামত' },
   { value: 'literature', label: 'Literature', bn: 'সাহিত্য' },
   { value: 'law', label: 'Law & Court', bn: 'আইন ও আদালত' },
+  { value: 'education', label: 'Education', bn: 'শিক্ষা ও শিক্ষাঙ্গন' },
+  { value: 'entertainment', label: 'Entertainment', bn: 'বিনোদন' },
+  { value: 'agriculture', label: 'Agriculture', bn: 'কৃষি' },
+  { value: 'expatriates', label: 'Expatriates', bn: 'প্রবাস' },
+  { value: 'lifestyle', label: 'Lifestyle', bn: 'লাইফস্টাইল' },
   { value: 'others', label: 'Others', bn: 'অন্যান্য' }
 ]
 

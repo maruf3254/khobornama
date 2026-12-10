@@ -23,6 +23,11 @@ const categoryNames = {
   feature: 'ফিচার',
   literature: 'সাহিত্য',
   law: 'আইন ও আদালত',
+  education: 'শিক্ষা ও শিক্ষাঙ্গন',
+  entertainment: 'বিনোদন',
+  agriculture: 'কৃষি',
+  expatriates: 'প্রবাস',
+  lifestyle: 'লাইফস্টাইল',
   others: 'অন্যান্য'
 }
 
@@ -181,8 +186,8 @@ const Category = () => {
 
             {/* News Content with Sidebar Advertisement */}
             {/* <div className='grid grid-cols-1 lg:grid-cols-4 gap-6'> */}
-              {/* Main News */}
-              {/* <div className='lg:col-span-3'>
+            {/* Main News */}
+            {/* <div className='lg:col-span-3'>
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6'>
                   {news.map(item => (
                     <NewsCard key={item._id} news={item} />
@@ -190,8 +195,8 @@ const Category = () => {
                 </div>
               </div> */}
 
-              {/* Sidebar Advertisement */}
-              {/* <aside className='hidden lg:block'>
+            {/* Sidebar Advertisement */}
+            {/* <aside className='hidden lg:block'>
                 <div className='sticky top-24'>
                   <CategoryAdvertisement placement='sidebar' device='desktop' />
                 </div>

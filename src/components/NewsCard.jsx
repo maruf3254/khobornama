@@ -20,6 +20,11 @@ const CATEGORY_LABELS = {
   opinion: 'মতামত',
   literature: 'সাহিত্য',
   law: 'আইন ও আদালত',
+  education: 'শিক্ষা ও শিক্ষাঙ্গন',
+  entertainment: 'বিনোদন',
+  agriculture: 'কৃষি',
+  expatriates: 'প্রবাস',
+  lifestyle: 'লাইফস্টাইল',
   others: 'অন্যান্য'
 }
 
