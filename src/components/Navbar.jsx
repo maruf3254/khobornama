@@ -5,7 +5,6 @@ import {
   FiMenu,
   FiX,
   FiSearch,
-  FiClock,
   FiTrendingUp,
   FiChevronDown,
   FiArrowRight,
@@ -65,10 +64,13 @@ const roleLabels = {
   user: 'ব্যবহারকারী'
 }
 
+// ==========================================
+// DATE INFORMATION
+// ==========================================
+
 const getDateInfo = () => {
   const now = new Date()
 
-  // Get current date according to Bangladesh time
   const dateParts = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Dhaka',
     year: 'numeric',
@@ -82,7 +84,6 @@ const getDateInfo = () => {
   const month = getValue('month')
   const day = getValue('day')
 
-  // English date
   const english = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Dhaka',
     weekday: 'long',
@@ -91,7 +92,6 @@ const getDateInfo = () => {
     year: 'numeric'
   }).format(now)
 
-  // Bangladesh revised Bengali calendar (2019)
   const banglaMonths = [
     'বৈশাখ',
     'জ্যৈষ্ঠ',
@@ -157,7 +157,6 @@ const getDateInfo = () => {
     `${banglaDigits(banglaDay)} ${banglaMonths[banglaMonthIndex]}, ` +
     `${banglaDigits(banglaYear)} বঙ্গাব্দ`
 
-  // Hijri date: use Umm al-Qura calendar
   const hijriParts = new Intl.DateTimeFormat(
     'bn-BD-u-ca-islamic-umalqura-nu-beng',
     {
@@ -174,12 +173,12 @@ const getDateInfo = () => {
 
   const hijri = `${hijriDay} ${hijriMonth}, ${hijriYear} হিজরি`
 
-  return {
-    english,
-    bangla,
-    hijri
-  }
+  return { english, bangla, hijri }
 }
+
+// ==========================================
+// NAVBAR COMPONENT
+// ==========================================
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -201,17 +200,53 @@ const Navbar = () => {
   const searchRef = useRef(null)
   const searchButtonRef = useRef(null)
   const accountDockRef = useRef(null)
+  const moreCloseTimerRef = useRef(null)
 
   const dates = useMemo(getDateInfo, [])
 
-  // Close navigation menus
+  // ==========================================
+  // CLOSE MENUS
+  // ==========================================
+
   const closeMenus = useCallback(() => {
     setMobileOpen(false)
     setSearchOpen(false)
     setMoreOpen(false)
   }, [])
 
-  // Dashboard path based on user role
+  const openMoreMenu = () => {
+    if (moreCloseTimerRef.current) {
+      clearTimeout(moreCloseTimerRef.current)
+      moreCloseTimerRef.current = null
+    }
+
+    setMoreOpen(true)
+  }
+
+  const closeMoreMenu = () => {
+    if (moreCloseTimerRef.current) {
+      clearTimeout(moreCloseTimerRef.current)
+    }
+
+    moreCloseTimerRef.current = setTimeout(() => {
+      setMoreOpen(false)
+      moreCloseTimerRef.current = null
+    }, 180)
+  }
+
+  const toggleMoreMenu = () => {
+    if (moreCloseTimerRef.current) {
+      clearTimeout(moreCloseTimerRef.current)
+      moreCloseTimerRef.current = null
+    }
+
+    setMoreOpen(prev => !prev)
+  }
+
+  // ==========================================
+  // DASHBOARD BASED ON ROLE
+  // ==========================================
+
   const dashboardPath = isAdmin
     ? '/admin'
     : user?.role === 'sub-editor'
@@ -228,13 +263,19 @@ const Navbar = () => {
     ? 'বিজ্ঞাপনদাতা প্যানেল'
     : 'ড্যাশবোর্ড'
 
-  // Close menus after route change
+  // ==========================================
+  // ROUTE CHANGE
+  // ==========================================
+
   useEffect(() => {
     closeMenus()
     setAccountDockOpen(false)
   }, [location.pathname, location.search, closeMenus])
 
-  // Scroll detection
+  // ==========================================
+  // SCROLL DETECTION
+  // ==========================================
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 15)
@@ -251,22 +292,22 @@ const Navbar = () => {
     }
   }, [])
 
-  // Outside click and Escape handling
+  // ==========================================
+  // OUTSIDE CLICK & ESCAPE
+  // ==========================================
+
   useEffect(() => {
     const handlePointer = event => {
       const target = event.target
 
-      // Header outside click
       if (!headerRef.current?.contains(target)) {
         closeMenus()
       }
 
-      // More dropdown outside click
       if (!moreRef.current?.contains(target)) {
         setMoreOpen(false)
       }
 
-      // Search outside click
       if (
         !searchRef.current?.contains(target) &&
         !searchButtonRef.current?.contains(target)
@@ -274,7 +315,6 @@ const Navbar = () => {
         setSearchOpen(false)
       }
 
-      // Account dock outside click
       if (!accountDockRef.current?.contains(target)) {
         setAccountDockOpen(false)
       }
@@ -296,7 +336,19 @@ const Navbar = () => {
     }
   }, [closeMenus])
 
-  // Prevent background scrolling when mobile menu is open
+  // Cleanup dropdown timer
+  useEffect(() => {
+    return () => {
+      if (moreCloseTimerRef.current) {
+        clearTimeout(moreCloseTimerRef.current)
+      }
+    }
+  }, [])
+
+  // ==========================================
+  // PREVENT BACKGROUND SCROLL
+  // ==========================================
+
   useEffect(() => {
     if (!mobileOpen) return
 
@@ -309,7 +361,10 @@ const Navbar = () => {
     }
   }, [mobileOpen])
 
-  // Search handler
+  // ==========================================
+  // SEARCH HANDLER
+  // ==========================================
+
   const handleSearch = event => {
     event.preventDefault()
 
@@ -323,21 +378,30 @@ const Navbar = () => {
     closeMenus()
   }
 
-  // Toggle search
+  // ==========================================
+  // TOGGLE SEARCH
+  // ==========================================
+
   const toggleSearch = () => {
     setSearchOpen(prev => !prev)
     setMobileOpen(false)
     setMoreOpen(false)
   }
 
-  // Toggle mobile menu
+  // ==========================================
+  // TOGGLE MOBILE MENU
+  // ==========================================
+
   const toggleMobile = () => {
     setMobileOpen(prev => !prev)
     setSearchOpen(false)
     setMoreOpen(false)
   }
 
-  // Logout handler
+  // ==========================================
+  // LOGOUT
+  // ==========================================
+
   const handleLogout = async () => {
     setAccountDockOpen(false)
     closeMenus()
@@ -350,26 +414,67 @@ const Navbar = () => {
     }
   }
 
-  // Active category detection
+  // ==========================================
+  // ACTIVE CATEGORY
+  // ==========================================
+
   const isMoreActive = moreCategories.some(
     item => location.pathname === `/category/${item.slug}`
   )
 
-  // Main navigation styles
-  const primaryClass = ({ isActive }) =>
-    `relative h-full flex items-center whitespace-nowrap text-[16px] lg:text-[17px] font-semibold transition-all duration-200 ${
-      isActive
-        ? 'text-[#34483C] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[3px] after:bg-[#34483C]'
-        : 'text-[#202020]/75 hover:text-[#34483C] hover:bg-[#34483C]/5'
-    }`
+  // ==========================================
+  // PRIMARY NAVIGATION STYLES
+  // ==========================================
 
-  // Category navigation styles
+  const primaryClass = ({ isActive }) =>
+    `group relative h-full flex items-center justify-center
+     whitespace-nowrap px-2 lg:px-2.5
+     text-[16px] lg:text-[17px] font-semibold
+     transition-all duration-300 ease-out
+     ${
+       isActive
+         ? 'text-[#34483C] bg-[#34483C]/[0.045]'
+         : 'text-[#202020]/75 hover:text-[#34483C] hover:bg-[#34483C]/[0.045]'
+     }
+     after:content-[''] after:absolute after:bottom-0
+     after:left-1/2 after:-translate-x-1/2
+     after:h-[3px] after:rounded-t-full
+     after:bg-[#34483C]
+     after:transition-all after:duration-300 after:ease-out
+     ${
+       isActive
+         ? 'after:w-[calc(100%-16px)]'
+         : 'after:w-0 hover:after:w-[calc(100%-16px)]'
+     }`
+
+  // ==========================================
+  // CATEGORY NAVIGATION STYLES
+  // ==========================================
+
   const categoryClass = ({ isActive }) =>
-    `relative h-full flex items-center whitespace-nowrap text-[16px] font-medium transition-all duration-200 ${
-      isActive
-        ? 'text-[#34483C] font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[3px] after:bg-[#34483C]'
-        : 'text-[#202020]/70 hover:text-[#34483C] hover:bg-[#34483C]/5'
-    }`
+    `group relative h-full flex items-center justify-center
+     whitespace-nowrap px-2
+     text-[15px] lg:text-[16px] font-medium
+     transition-all duration-300 ease-out
+     ${
+       isActive
+         ? 'text-[#34483C] font-bold bg-[#34483C]/[0.035]'
+         : 'text-[#202020]/70 hover:text-[#34483C] hover:bg-[#34483C]/[0.045]'
+     }
+     after:content-[''] after:absolute after:bottom-0
+     after:left-1/2 after:-translate-x-1/2
+     after:h-[2px] after:rounded-t-full
+     after:bg-[#34483C]
+     after:transition-all after:duration-300 after:ease-out
+     ${
+       isActive
+         ? 'after:w-[calc(100%-16px)]'
+         : 'after:w-0 hover:after:w-[calc(100%-16px)]'
+     }`
+
+  // ==========================================
+  // RENDER
+  // ==========================================
 
   return (
     <>
@@ -377,35 +482,36 @@ const Navbar = () => {
           TOP INFORMATION BAR
       ========================================= */}
 
-      <div className='hidden md:block bg-[#202020] text-[#FFF]'>
+      <div className='hidden md:block bg-[#202020] text-white'>
         <div className='max-w-screen-xl mx-auto px-5 lg:px-8'>
           <div className='h-9 flex items-center justify-between'>
-            <div className='flex items-center gap-2 text-[12px] text-[#FFF]/75'>
-              <FiCalendar size={13} className='text-[#A9B7AA]' />
+            {/* Date Information */}
+            <div className='flex items-center gap-2 text-[12px] text-white/75'>
+              <FiCalendar size={13} className='text-[#A9B7AA] shrink-0' />
 
               <span>{dates.english}</span>
 
-              {dates.bangla && (
-                <>
-                  <span className='text-white/20'>|</span>
-                  <span>{dates.bangla}</span>
-                </>
-              )}
+              <span className='text-white/20'>|</span>
 
-              {dates.hijri && (
-                <>
-                  <span className='text-white/20'>|</span>
-                  <span>{dates.hijri}</span>
-                </>
-              )}
+              <span>{dates.bangla}</span>
+
+              <span className='text-white/20'>|</span>
+
+              <span>{dates.hijri}</span>
             </div>
 
+            {/* Utility Links */}
             <div className='flex items-center gap-6'>
               {utilityLinks.map(item => (
                 <Link
                   key={item.path}
                   to={item.path}
-                  className='text-[12px] text-[#FFF]/75 hover:text-white transition-colors'
+                  className='relative text-[12px] text-white/65
+                    hover:text-white transition-colors duration-200
+                    after:absolute after:left-0 after:-bottom-1
+                    after:h-px after:w-0 after:bg-white
+                    after:transition-all after:duration-300
+                    hover:after:w-full'
                 >
                   {item.name}
                 </Link>
@@ -419,15 +525,17 @@ const Navbar = () => {
           MASTHEAD
       ========================================= */}
 
-      <div className='hidden md:block bg-[#FFF]'>
+      <div className='hidden md:block bg-white'>
         <div className='max-w-screen-xl mx-auto px-5 lg:px-8'>
           <div className='h-[100px] flex items-center justify-between gap-10'>
             {/* Logo */}
-            <Link to='/' aria-label='খবরনামা হোম' className='shrink-0'>
+            <Link to='/' aria-label='খবরনামা হোম' className='shrink-0 group'>
               <img
                 src={LOGO}
                 alt='খবরনামা'
-                className='h-[74px] w-auto object-contain'
+                className='h-[74px] w-auto object-contain
+                  transition-transform duration-300
+                  group-hover:scale-[1.025]'
               />
             </Link>
 
@@ -437,10 +545,13 @@ const Navbar = () => {
               role='search'
               className='w-full max-w-[430px]'
             >
-              <div className='relative'>
+              <div className='relative group'>
                 <FiSearch
-                  size={18}
-                  className='absolute left-4 top-1/2 -translate-y-1/2 text-[#34483C]'
+                  size={19}
+                  className='absolute left-4 top-1/2
+                    -translate-y-1/2 text-[#34483C]
+                    transition-transform duration-300
+                    group-focus-within:scale-110'
                 />
 
                 <input
@@ -449,26 +560,46 @@ const Navbar = () => {
                   onChange={e => setSearchQuery(e.target.value)}
                   placeholder='আপনার পছন্দের সংবাদ খুঁজুন...'
                   aria-label='সংবাদ খুঁজুন'
-                  className='w-full h-12 pl-11 pr-14 bg-[#FFF] border border-[#202020]/10 text-sm text-[#202020] placeholder:text-[#202020]/40 outline-none focus:border-[#34483C] transition-colors'
+                  className='w-full h-12 pl-11 pr-14
+                    bg-[#F8F7F4] border border-[#202020]/10
+                    text-sm text-[#202020]
+                    placeholder:text-[#202020]/40
+                    outline-none
+                    transition-all duration-300
+                    focus:bg-white focus:border-[#34483C]/60
+                    focus:shadow-[0_0_0_3px_rgba(52,72,60,0.07)]'
                 />
 
                 <button
                   type='submit'
                   aria-label='অনুসন্ধান'
-                  className='absolute right-1.5 top-1/2 -translate-y-1/2 h-9 w-10 flex items-center justify-center bg-[#34483C] text-white hover:bg-[#26382D] transition-colors'
+                  className='absolute right-1.5 top-1/2
+                    -translate-y-1/2 h-9 w-10
+                    flex items-center justify-center
+                    bg-[#34483C] text-white
+                    hover:bg-[#26382D]
+                    active:scale-95
+                    transition-all duration-200'
                 >
-                  <FiArrowRight size={18} />
+                  <FiArrowRight
+                    size={19}
+                    className='transition-transform duration-200
+                      group-hover:translate-x-0.5'
+                  />
                 </button>
               </div>
             </form>
 
-            {/* Editorial Text */}
+            {/* Editorial Identity */}
             <div className='hidden lg:block text-right shrink-0'>
-              <p className='text-[11px] tracking-[0.15em] text-[#34483C] font-semibold'>
+              <p
+                className='text-[11px] tracking-[0.18em]
+                text-[#34483C] font-bold'
+              >
                 খবরনামা
               </p>
 
-              <p className='text-[12px] text-[#202020]/55 mt-1'>
+              <p className='text-[12px] text-[#202020]/50 mt-1'>
                 সময়ের সত্য কথন
               </p>
             </div>
@@ -482,9 +613,11 @@ const Navbar = () => {
 
       <header
         ref={headerRef}
-        className={`sticky top-0 z-50 bg-[#FFF] transition-shadow duration-300 ${
-          scrolled ? 'shadow-[0_4px_18px_rgba(32,32,32,0.10)]' : ''
-        }`}
+        className={`sticky top-0 z-50 bg-white
+          transition-shadow duration-300
+          ${
+            scrolled ? 'shadow-[0_4px_20px_rgba(32,32,32,0.09)]' : 'shadow-none'
+          }`}
       >
         {/* =====================================
             MOBILE HEADER
@@ -493,7 +626,12 @@ const Navbar = () => {
         <div className='md:hidden border-b border-[#202020]/10'>
           <div className='max-w-screen-xl mx-auto px-4'>
             <div className='h-[64px] flex items-center justify-between'>
-              <Link to='/' aria-label='খবরনামা হোম' onClick={closeMenus}>
+              <Link
+                to='/'
+                aria-label='খবরনামা হোম'
+                onClick={closeMenus}
+                className='shrink-0'
+              >
                 <img
                   src={LOGO}
                   alt='খবরনামা'
@@ -509,13 +647,16 @@ const Navbar = () => {
                   onClick={toggleSearch}
                   aria-label='সংবাদ খুঁজুন'
                   aria-expanded={searchOpen}
-                  className={`w-10 h-10 flex items-center justify-center transition-colors ${
-                    searchOpen
-                      ? 'bg-[#34483C] text-white'
-                      : 'text-[#202020] hover:bg-[#FFF]'
-                  }`}
+                  className={`w-10 h-10 flex items-center
+                    justify-center rounded-sm
+                    transition-all duration-200
+                    ${
+                      searchOpen
+                        ? 'bg-[#34483C] text-white'
+                        : 'text-[#202020] hover:bg-[#34483C]/[0.07] hover:text-[#34483C]'
+                    }`}
                 >
-                  <FiSearch size={21} />
+                  {searchOpen ? <FiX size={21} /> : <FiSearch size={21} />}
                 </button>
 
                 {/* Menu Toggle */}
@@ -525,13 +666,16 @@ const Navbar = () => {
                   aria-label={mobileOpen ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন'}
                   aria-expanded={mobileOpen}
                   aria-controls='mobile-navigation'
-                  className={`w-10 h-10 flex items-center justify-center transition-colors ${
-                    mobileOpen
-                      ? 'bg-[#34483C] text-white'
-                      : 'bg-[#FFF] text-[#202020]'
-                  }`}
+                  className={`w-10 h-10 flex items-center
+                    justify-center rounded-sm
+                    transition-all duration-200
+                    ${
+                      mobileOpen
+                        ? 'bg-[#34483C] text-white'
+                        : 'text-[#202020] hover:bg-[#34483C]/[0.07] hover:text-[#34483C]'
+                    }`}
                 >
-                  {mobileOpen ? <FiX size={22} /> : <FiMenu size={22} />}
+                  {mobileOpen ? <FiX size={23} /> : <FiMenu size={23} />}
                 </button>
               </div>
             </div>
@@ -545,13 +689,16 @@ const Navbar = () => {
         {searchOpen && (
           <div
             ref={searchRef}
-            className='md:hidden bg-[#FFF] px-4 py-4 border-b border-[#202020]/10'
+            className='md:hidden bg-white px-4 py-4
+              border-b border-[#202020]/10
+              animate-in fade-in slide-in-from-top-2 duration-200'
           >
             <form onSubmit={handleSearch} role='search'>
               <div className='relative'>
                 <FiSearch
                   size={18}
-                  className='absolute left-4 top-1/2 -translate-y-1/2 text-[#34483C]'
+                  className='absolute left-4 top-1/2
+                    -translate-y-1/2 text-[#34483C]'
                 />
 
                 <input
@@ -561,7 +708,12 @@ const Navbar = () => {
                   onChange={e => setSearchQuery(e.target.value)}
                   placeholder='আপনার পছন্দের সংবাদ খুঁজুন...'
                   aria-label='সংবাদ খুঁজুন'
-                  className='w-full h-12 pl-11 pr-4 bg-[#FFF]/50 border border-[#202020]/10 text-sm outline-none focus:border-[#34483C] transition-colors'
+                  className='w-full h-12 pl-11 pr-4
+                    bg-[#F8F7F4] border border-[#202020]/10
+                    text-sm text-[#202020] outline-none
+                    transition-all duration-200
+                    focus:bg-white focus:border-[#34483C]
+                    focus:shadow-[0_0_0_3px_rgba(52,72,60,0.07)]'
                 />
               </div>
             </form>
@@ -577,18 +729,20 @@ const Navbar = () => {
           className='hidden md:block border-b border-[#202020]/10'
         >
           <div className='max-w-screen-xl mx-auto px-5 lg:px-8'>
-            <div className='h-[58px] flex items-center gap-5 lg:gap-7'>
+            <div className='h-[58px] flex items-center gap-4 lg:gap-6'>
               {/* Compact Logo */}
               <Link
                 to='/'
                 aria-label='খবরনামা হোম'
                 aria-hidden={!scrolled}
                 tabIndex={scrolled ? 0 : -1}
-                className={`shrink-0 overflow-hidden transition-all duration-300 ${
-                  scrolled
-                    ? 'w-[95px] opacity-100'
-                    : 'w-0 opacity-0 pointer-events-none'
-                }`}
+                className={`shrink-0 overflow-hidden
+                  transition-all duration-300 ease-out
+                  ${
+                    scrolled
+                      ? 'w-[95px] opacity-100 translate-x-0'
+                      : 'w-0 opacity-0 -translate-x-2 pointer-events-none'
+                  }`}
               >
                 <img
                   src={LOGO}
@@ -598,7 +752,10 @@ const Navbar = () => {
               </Link>
 
               {/* Primary Links */}
-              <div className='flex items-center gap-5 lg:gap-7 shrink-0 h-full'>
+              <div
+                className='flex items-center gap-3 lg:gap-5
+                shrink-0 h-full'
+              >
                 {navLinks.map(item => (
                   <NavLink
                     key={item.path}
@@ -606,7 +763,13 @@ const Navbar = () => {
                     end={item.path === '/'}
                     className={primaryClass}
                   >
-                    {item.icon && <FiTrendingUp size={15} className='mr-1.5' />}
+                    {item.icon && (
+                      <FiTrendingUp
+                        size={16}
+                        className='mr-1.5 transition-transform
+                          duration-300 group-hover:-translate-y-0.5'
+                      />
+                    )}
 
                     {item.name}
                   </NavLink>
@@ -614,7 +777,13 @@ const Navbar = () => {
               </div>
 
               {/* Categories */}
-              <div className='flex-1 min-w-0 h-full flex items-center gap-5 lg:gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
+              <div
+                className='flex-1 min-w-0 h-full
+                flex items-center gap-3 lg:gap-4
+                overflow-x-auto
+                [scrollbar-width:none]
+                [&::-webkit-scrollbar]:hidden'
+              >
                 {mainCategories.map(category => (
                   <NavLink
                     key={category.slug}
@@ -626,52 +795,111 @@ const Navbar = () => {
                 ))}
               </div>
 
-              {/* More Dropdown */}
-              <div className='relative shrink-0 h-full' ref={moreRef}>
+              {/* =================================
+                  MORE DROPDOWN
+              ================================= */}
+
+              <div
+                className='relative shrink-0 h-full'
+                ref={moreRef}
+                onMouseEnter={openMoreMenu}
+                onMouseLeave={closeMoreMenu}
+                onFocus={openMoreMenu}
+              >
                 <button
                   type='button'
-                  onClick={() => setMoreOpen(prev => !prev)}
+                  onClick={toggleMoreMenu}
                   aria-expanded={moreOpen}
                   aria-haspopup='true'
-                  className={`h-full flex items-center gap-1.5 text-sm px-2 transition-all duration-200 ${
-                    isMoreActive || moreOpen
-                      ? 'text-[#34483C] font-bold bg-[#34483C]/5'
-                      : 'text-[#202020]/75 hover:text-[#34483C] hover:bg-[#34483C]/5'
-                  }`}
+                  className={`relative h-full flex items-center
+                    gap-1.5 px-2.5
+                    text-[15px] font-semibold
+                    transition-all duration-200
+                    ${
+                      isMoreActive || moreOpen
+                        ? 'text-[#34483C] bg-[#34483C]/[0.05]'
+                        : 'text-[#202020]/75 hover:text-[#34483C] hover:bg-[#34483C]/[0.05]'
+                    }
+                    after:absolute after:bottom-0 after:left-1/2
+                    after:-translate-x-1/2 after:h-[3px]
+                    after:rounded-t-full after:bg-[#34483C]
+                    after:transition-all after:duration-300
+                    ${
+                      isMoreActive
+                        ? 'after:w-[calc(100%-20px)]'
+                        : 'after:w-0 hover:after:w-[calc(100%-20px)]'
+                    }`}
                 >
                   আরও
                   <FiChevronDown
-                    size={15}
-                    className={`transition-transform duration-200 ${
-                      moreOpen ? 'rotate-180' : ''
-                    }`}
+                    size={16}
+                    className={`transition-transform duration-300
+                      ${moreOpen ? 'rotate-180' : 'rotate-0'}`}
                   />
                 </button>
 
-                {moreOpen && (
-                  <div className='absolute right-0 top-full w-56 bg-[#FFF] border border-[#202020]/10 shadow-xl z-[60] py-2'>
-                    <p className='px-4 py-2 text-[10px] tracking-[0.2em] text-[#34483C] font-bold'>
-                      অন্যান্য বিভাগ
+                {/* Dropdown Menu */}
+                <div
+                  className={`absolute right-0 top-full w-60
+                    bg-white border border-[#202020]/[0.08]
+                    shadow-[0_12px_35px_rgba(32,32,32,0.13)]
+                    z-[60] py-2
+                    transition-all duration-200 origin-top-right
+                    ${
+                      moreOpen
+                        ? 'opacity-100 visible translate-y-0 scale-100'
+                        : 'opacity-0 invisible translate-y-2 scale-[0.98] pointer-events-none'
+                    }`}
+                >
+                  <div
+                    className='px-4 py-3 mb-1
+                    border-b border-[#202020]/[0.07]'
+                  >
+                    <p
+                      className='text-[10px] tracking-[0.16em]
+                      text-[#34483C] font-bold'
+                    >
+                      সংবাদ বিভাগ
                     </p>
 
+                    <p className='text-xs text-[#202020]/45 mt-1'>
+                      আরও সংবাদ ও বিভাগ দেখুন
+                    </p>
+                  </div>
+
+                  <div
+                    className='max-h-[65vh] overflow-y-auto
+                    [scrollbar-width:thin]'
+                  >
                     {moreCategories.map(category => (
                       <NavLink
                         key={category.slug}
                         to={`/category/${category.slug}`}
                         onClick={() => setMoreOpen(false)}
                         className={({ isActive }) =>
-                          `block px-4 py-2.5 text-sm transition-all duration-200 ${
-                            isActive
-                              ? 'bg-[#34483C]/10 text-[#34483C] font-bold border-l-[3px] border-[#34483C]'
-                              : 'text-[#202020] hover:bg-[#34483C]/5 hover:text-[#34483C] hover:pl-5'
-                          }`
+                          `group flex items-center justify-between
+                            px-4 py-2.5 text-[14px]
+                            transition-all duration-200
+                            ${
+                              isActive
+                                ? 'bg-[#34483C]/[0.08] text-[#34483C] font-bold border-l-[3px] border-[#34483C] pl-[13px]'
+                                : 'text-[#202020]/80 hover:bg-[#34483C]/[0.045] hover:text-[#34483C] hover:pl-5'
+                            }`
                         }
                       >
                         {category.name}
+
+                        <FiArrowRight
+                          size={14}
+                          className='opacity-0 -translate-x-1
+                            group-hover:opacity-100
+                            group-hover:translate-x-0
+                            transition-all duration-200'
+                        />
                       </NavLink>
                     ))}
                   </div>
-                )}
+                </div>
               </div>
             </div>
           </div>
@@ -684,17 +912,24 @@ const Navbar = () => {
         {mobileOpen && (
           <div
             id='mobile-navigation'
-            className='md:hidden absolute top-full left-0 right-0 w-full bg-[#FFF] border-t border-[#202020]/10 shadow-xl max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain z-[55]'
+            className='md:hidden absolute top-full left-0 right-0
+              w-full bg-white border-t border-[#202020]/10
+              shadow-[0_12px_25px_rgba(32,32,32,0.12)]
+              max-h-[calc(100dvh-64px)]
+              overflow-y-auto overscroll-contain z-[55]'
           >
             {/* Date */}
-
-            <div className='px-5 py-2.5 bg-[#202020] text-[#FFF]'>
+            <div className='px-5 py-3 bg-[#202020] text-white'>
               <div className='flex items-center gap-2 text-[11px]'>
                 <FiCalendar size={13} className='text-[#A9B7AA] shrink-0' />
+
                 <span>{dates.english}</span>
               </div>
 
-              <div className='flex flex-wrap items-center gap-x-2 gap-y-1 mt-1.5 pl-[21px] text-[10px]'>
+              <div
+                className='flex flex-wrap items-center
+                gap-x-2 gap-y-1 mt-2 pl-[21px] text-[10px]'
+              >
                 <span className='text-[#A9B7AA]'>{dates.bangla}</span>
 
                 <span className='text-white/30'>|</span>
@@ -704,7 +939,10 @@ const Navbar = () => {
             </div>
 
             {/* Primary Links */}
-            <div className='grid grid-cols-3 border-b border-[#202020]/10'>
+            <div
+              className='grid grid-cols-3
+              border-b border-[#202020]/10'
+            >
               {navLinks.map(item => (
                 <NavLink
                   key={item.path}
@@ -712,11 +950,16 @@ const Navbar = () => {
                   end={item.path === '/'}
                   onClick={closeMenus}
                   className={({ isActive }) =>
-                    `flex items-center justify-center gap-1.5 py-4 text-sm font-semibold border-r last:border-r-0 border-[#202020]/10 transition-colors ${
-                      isActive
-                        ? 'bg-[#34483C] text-white'
-                        : 'text-[#202020] hover:bg-[#FFF]'
-                    }`
+                    `relative flex items-center justify-center
+                      gap-1.5 py-4 text-[14px] font-semibold
+                      border-r last:border-r-0
+                      border-[#202020]/10
+                      transition-all duration-200
+                      ${
+                        isActive
+                          ? 'bg-[#34483C] text-white'
+                          : 'text-[#202020] hover:bg-[#34483C]/[0.05] hover:text-[#34483C]'
+                      }`
                   }
                 >
                   {item.icon && <FiTrendingUp size={15} />}
@@ -727,8 +970,14 @@ const Navbar = () => {
 
             {/* Categories */}
             <div className='p-5'>
-              <div className='flex items-center justify-between mb-3'>
-                <h3 className='text-sm font-bold text-[#34483C]'>
+              <div
+                className='flex items-center
+                justify-between mb-3'
+              >
+                <h3
+                  className='text-[15px] font-bold
+                  text-[#34483C]'
+                >
                   সংবাদ বিভাগ
                 </h3>
 
@@ -737,18 +986,22 @@ const Navbar = () => {
                 </span>
               </div>
 
-              <div className='grid grid-cols-2 gap-x-6'>
+              <div className='grid grid-cols-2 gap-x-5'>
                 {categories.map(category => (
                   <NavLink
                     key={category.slug}
                     to={`/category/${category.slug}`}
                     onClick={closeMenus}
                     className={({ isActive }) =>
-                      `py-3 text-sm border-b border-[#202020]/10 transition-all duration-200 ${
-                        isActive
-                          ? 'text-[#34483C] font-bold bg-[#34483C]/5 pl-2 border-l-2 border-l-[#34483C]'
-                          : 'text-[#202020]/80 hover:text-[#34483C] hover:bg-[#34483C]/5'
-                      }`
+                      `group flex items-center justify-between
+                        py-3 px-1 text-[14px]
+                        border-b border-[#202020]/[0.08]
+                        transition-all duration-200
+                        ${
+                          isActive
+                            ? 'text-[#34483C] font-bold bg-[#34483C]/[0.05] pl-2 border-l-2 border-l-[#34483C]'
+                            : 'text-[#202020]/80 hover:text-[#34483C] hover:bg-[#34483C]/[0.04] hover:pl-2'
+                        }`
                     }
                   >
                     {category.name}
@@ -758,8 +1011,16 @@ const Navbar = () => {
             </div>
 
             {/* Utility Links */}
-            <div className='px-5 py-5 bg-[#FFF]/60 border-t border-[#202020]/10'>
-              <p className='text-xs font-bold text-[#34483C] mb-4'>খবরনামা</p>
+            <div
+              className='px-5 py-5
+              bg-[#F8F7F4] border-t border-[#202020]/10'
+            >
+              <p
+                className='text-[13px] font-bold
+                text-[#34483C] mb-4'
+              >
+                খবরনামা
+              </p>
 
               <div className='grid grid-cols-2 gap-y-4 gap-x-5'>
                 {utilityLinks.map(item => (
@@ -767,15 +1028,23 @@ const Navbar = () => {
                     key={item.path}
                     to={item.path}
                     onClick={closeMenus}
-                    className='text-xs text-[#202020]/70 hover:text-[#34483C] transition-colors'
+                    className='text-[13px] text-[#202020]/65
+                      hover:text-[#34483C]
+                      transition-colors duration-200'
                   >
                     {item.name}
                   </Link>
                 ))}
               </div>
 
-              <div className='mt-5 pt-4 border-t border-[#202020]/10'>
-                <p className='text-[10px] tracking-[0.15em] text-[#202020]/40'>
+              <div
+                className='mt-5 pt-4
+                border-t border-[#202020]/10'
+              >
+                <p
+                  className='text-[10px] tracking-[0.15em]
+                  text-[#202020]/40'
+                >
                   KHOBORNAMA © {new Date().getFullYear()}
                 </p>
               </div>
@@ -791,18 +1060,31 @@ const Navbar = () => {
       {isAuthenticated && (
         <div
           ref={accountDockRef}
-          className='fixed bottom-4 right-4 md:bottom-5 md:right-6 z-[100]'
+          className='fixed bottom-4 right-4
+            md:bottom-5 md:right-6 z-[100]'
         >
-          {/* Mobile Account Menu */}
+          {/* =================================
+              MOBILE ACCOUNT MENU
+          ================================= */}
+
           {accountDockOpen && (
-            <div className='absolute bottom-14 right-0 w-52 bg-[#fff] border border-[#202020]/10 shadow-xl rounded-sm overflow-hidden md:hidden'>
+            <div
+              className='absolute bottom-14 right-0
+              w-56 bg-white border border-[#202020]/10
+              shadow-[0_10px_35px_rgba(32,32,32,0.16)]
+              rounded-sm overflow-hidden md:hidden
+              animate-in fade-in slide-in-from-bottom-2 duration-200'
+            >
               {/* User Information */}
-              <div className='px-4 py-3 bg-[#202020]'>
-                <p className='text-sm text-white font-semibold truncate'>
+              <div className='px-4 py-4 bg-[#202020]'>
+                <p
+                  className='text-[14px] text-white
+                  font-semibold truncate'
+                >
                   {user?.name || 'ব্যবহারকারী'}
                 </p>
 
-                <p className='text-[10px] text-white/50 mt-1'>
+                <p className='text-[11px] text-white/50 mt-1'>
                   {roleLabels[user?.role] || 'ব্যবহারকারী'}
                 </p>
               </div>
@@ -811,9 +1093,18 @@ const Navbar = () => {
               <Link
                 to='/profile'
                 onClick={() => setAccountDockOpen(false)}
-                className='flex items-center gap-3 px-4 py-3 text-sm text-[#202020] hover:bg-[#FFF] transition-colors'
+                className='group flex items-center gap-3
+                  px-4 py-3.5 text-[13px] text-[#202020]
+                  hover:bg-[#34483C]/[0.05]
+                  hover:text-[#34483C]
+                  transition-colors duration-200'
               >
-                <FiUser size={16} />
+                <FiUser
+                  size={17}
+                  className='text-[#202020]/50
+                    group-hover:text-[#34483C]
+                    transition-colors'
+                />
                 আমার প্রোফাইল
               </Link>
 
@@ -821,9 +1112,17 @@ const Navbar = () => {
               <Link
                 to={dashboardPath}
                 onClick={() => setAccountDockOpen(false)}
-                className='flex items-center gap-3 px-4 py-3 text-sm text-[#34483C] hover:bg-[#FFF] transition-colors'
+                className='group flex items-center gap-3
+                  px-4 py-3.5 text-[13px] text-[#34483C]
+                  hover:bg-[#34483C]/[0.05]
+                  transition-colors duration-200'
               >
-                <FiSettings size={16} />
+                <FiSettings
+                  size={17}
+                  className='transition-transform duration-300
+                    group-hover:rotate-45'
+                />
+
                 {dashboardLabel}
               </Link>
 
@@ -831,53 +1130,107 @@ const Navbar = () => {
               <button
                 type='button'
                 onClick={handleLogout}
-                className='flex items-center gap-3 px-4 py-3 w-full text-sm text-red-600 border-t border-[#202020]/10 hover:bg-red-50 transition-colors'
+                className='group flex items-center gap-3
+                  px-4 py-3.5 w-full text-[13px]
+                  text-red-600 border-t border-[#202020]/10
+                  hover:bg-red-50 transition-colors duration-200'
               >
-                <FiLogOut size={16} />
+                <FiLogOut
+                  size={17}
+                  className='transition-transform duration-200
+                    group-hover:translate-x-0.5'
+                />
                 লগআউট
               </button>
             </div>
           )}
 
-          {/* Desktop Account Dock */}
-          <div className='hidden md:flex items-center gap-1 p-1.5 bg-[#202020]/95 backdrop-blur-md border border-white/10 shadow-lg rounded-full'>
+          {/* =================================
+              DESKTOP ACCOUNT DOCK
+          ================================= */}
+
+          <div
+            className='hidden md:flex items-center gap-1.5
+            p-1.5 bg-[#202020]/95 backdrop-blur-xl
+            border border-white/10 shadow-[0_5px_25px_rgba(0,0,0,0.2)]
+            rounded-full'
+          >
+            {/* Profile */}
             <Link
               to='/profile'
               title='আমার প্রোফাইল'
-              className='w-9 h-9 flex items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-white transition-colors'
+              aria-label='আমার প্রোফাইল'
+              className='group w-9 h-9 flex items-center
+                justify-center rounded-full
+                text-white/70 hover:bg-white/10
+                hover:text-white
+                transition-all duration-200'
             >
-              <FiUser size={17} />
+              <FiUser
+                size={17}
+                className='transition-transform duration-200
+                  group-hover:scale-110'
+              />
             </Link>
 
+            {/* Dashboard */}
             <Link
               to={dashboardPath}
               title={dashboardLabel}
-              className='w-9 h-9 flex items-center justify-center rounded-full text-white/70 hover:bg-[#34483C] hover:text-white transition-colors'
+              aria-label={dashboardLabel}
+              className='group w-9 h-9 flex items-center
+                justify-center rounded-full
+                text-white/70 hover:bg-[#34483C]
+                hover:text-white
+                transition-all duration-200'
             >
-              <FiSettings size={17} />
+              <FiSettings
+                size={17}
+                className='transition-transform duration-300
+                  group-hover:rotate-45'
+              />
             </Link>
 
             <div className='w-px h-5 bg-white/15 mx-0.5' />
 
+            {/* Logout */}
             <button
               type='button'
               onClick={handleLogout}
               title='লগআউট'
-              className='w-9 h-9 flex items-center justify-center rounded-full text-red-300 hover:bg-red-500/15 hover:text-red-200 transition-colors'
+              aria-label='লগআউট'
+              className='group w-9 h-9 flex items-center
+                justify-center rounded-full
+                text-red-300 hover:bg-red-500/15
+                hover:text-red-200
+                transition-all duration-200'
             >
-              <FiLogOut size={17} />
+              <FiLogOut
+                size={17}
+                className='transition-transform duration-200
+                  group-hover:translate-x-0.5'
+              />
             </button>
           </div>
 
-          {/* Mobile Profile Button */}
+          {/* =================================
+              MOBILE PROFILE BUTTON
+          ================================= */}
+
           <button
             type='button'
             onClick={() => setAccountDockOpen(prev => !prev)}
             aria-label='অ্যাকাউন্ট মেনু'
             aria-expanded={accountDockOpen}
-            className='md:hidden w-11 h-11 flex items-center justify-center bg-[#202020] text-white border border-white/10 shadow-lg rounded-full hover:bg-[#34483C] transition-colors'
+            className='md:hidden w-12 h-12
+              flex items-center justify-center
+              bg-[#202020] text-white
+              border border-white/10 shadow-lg rounded-full
+              hover:bg-[#34483C] hover:scale-105
+              active:scale-95
+              transition-all duration-200'
           >
-            {accountDockOpen ? <FiX size={19} /> : <FiUser size={19} />}
+            {accountDockOpen ? <FiX size={20} /> : <FiUser size={20} />}
           </button>
         </div>
       )}
