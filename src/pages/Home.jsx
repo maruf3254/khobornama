@@ -1174,14 +1174,14 @@ const Home = () => {
                         key={news._id}
                         className='flex gap-4 py-5 first:pt-0 last:pb-0'
                       >
-                        <span className='text-2xl font-bold text-[#34483C]/45 leading-none shrink-0'>
+                        {/* <span className='text-2xl font-bold text-[#34483C]/45 leading-none shrink-0'>
                           {String(index + 1)
                             .padStart(2, '0')
                             .replace(
                               /[0-9]/g,
                               digit => '০১২৩৪৫৬৭৮৯'[Number(digit)]
                             )}
-                        </span>
+                        </span> */}
 
                         <div className='flex-1 min-w-0'>
                           <NewsCard news={news} variant='horizontal' />
