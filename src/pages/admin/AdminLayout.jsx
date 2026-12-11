@@ -11,7 +11,8 @@ import {
   FiGrid,
   FiChevronRight,
   FiUser,
-  FiUsers
+  FiUsers,
+  FiImage
 } from 'react-icons/fi'
 import { useAuth } from '../../context/AuthContext'
 
@@ -74,6 +75,13 @@ const AdminLayout = () => {
       icon: FiUsers,
       label: 'Users',
       description: 'Manage users and sub editors',
+      end: true
+    },
+    {
+      to: '/admin/photo-cards',
+      icon: FiImage,
+      label: 'Photo Card Creator',
+      description: 'Create branded news photo cards',
       end: true
     }
   ]

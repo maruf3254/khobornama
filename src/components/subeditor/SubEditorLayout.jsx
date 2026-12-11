@@ -10,7 +10,8 @@ import {
   FiExternalLink,
   FiChevronRight,
   FiBookOpen,
-  FiCommand
+  FiCommand,
+  FiImage
 } from 'react-icons/fi'
 import { useAuth } from '../../context/AuthContext'
 
@@ -31,6 +32,12 @@ const navigation = [
     name: 'Create News',
     path: '/sub-editor/news/create',
     icon: FiPlusCircle,
+    end: true
+  },
+  {
+    name: 'Photo Card Creator',
+    path: '/sub-editor/photo-cards',
+    icon: FiImage,
     end: true
   }
 ]

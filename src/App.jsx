@@ -17,6 +17,8 @@ import Career from './pages/Career'
 import Latest from './pages/Latest'
 import Popular from './pages/Popular'
 import AuthorNews from './pages/AuthorNews'
+import PhotoCardCreator from './pages/subeditor/PhotoCardCreator'
+
 
 
 import NewsDetail from './pages/NewsDetail'
@@ -51,6 +53,7 @@ function App () {
             <Route path='news/create' element={<NewsForm />} />
             <Route path='news/:id' element={<NewsForm />} />
             <Route path='users' element={<Users />} />
+            <Route path='photo-cards' element={<PhotoCardCreator />} />
           </Route>
 
           <Route path='/sub-editor' element={<SubEditorLayout />}>
@@ -58,6 +61,7 @@ function App () {
             <Route path='news' element={<MyNews />} />
             <Route path='news/create' element={<NewsFormEditor />} />
             <Route path='news/edit/:id' element={<NewsFormEditor />} />
+            <Route path='photo-cards' element={<PhotoCardCreator />} />
           </Route>
 
           {/* User Routes */}
