@@ -16,6 +16,7 @@ import Privacy from './pages/Privacy'
 import Career from './pages/Career'
 import Latest from './pages/Latest'
 import Popular from './pages/Popular'
+import AuthorNews from './pages/AuthorNews'
 
 
 import NewsDetail from './pages/NewsDetail'
@@ -75,6 +76,7 @@ function App () {
                     <Route path='/career' element={<Career />} />
                     <Route path='/popular' element={<Popular />} />
                     <Route path='/latest' element={<Latest />} />
+                    <Route path='/author/:authorId' element={<AuthorNews />} />
                     <Route path='/advertisement' element={<Advertisement />} />
 
                     <Route path='/news/:slug' element={<NewsDetail />} />

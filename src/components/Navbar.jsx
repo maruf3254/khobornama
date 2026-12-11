@@ -27,6 +27,7 @@ const categories = [
   { name: 'খেলা', slug: 'sports' },
   { name: 'ধর্ম', slug: 'religion' },
   { name: 'স্বাস্থ্য', slug: 'health' },
+  { name: 'আইন ও আদালত', slug: 'law-court' },
   { name: 'শিক্ষা ও শিক্ষাঙ্গন', slug: 'education' },
   { name: 'বিনোদন', slug: 'entertainment' },
   { name: 'কৃষি', slug: 'agriculture' },
@@ -37,17 +38,16 @@ const categories = [
   { name: 'ফিচার', slug: 'feature' },
   { name: 'মতামত', slug: 'opinion' },
   { name: 'সাহিত্য', slug: 'literature' },
-  { name: 'আইন ও আদালত', slug: 'law-court' },
   { name: 'অন্যান্য', slug: 'others' }
 ]
 
-const mainCategories = categories.slice(0, 8)
-const moreCategories = categories.slice(8)
+const mainCategories = categories.slice(0, 12)
+const moreCategories = categories.slice(12)
 
 const navLinks = [
   { name: 'প্রচ্ছদ', path: '/' },
-  { name: 'সর্বশেষ', path: '/latest' },
-  { name: 'জনপ্রিয়', path: '/popular', icon: true }
+  // { name: 'সর্বশেষ', path: '/latest' },
+  // { name: 'জনপ্রিয়', path: '/popular', icon: true }
 ]
 
 const utilityLinks = [
@@ -593,15 +593,15 @@ const Navbar = () => {
             {/* Editorial Identity */}
             <div className='hidden lg:block text-right shrink-0'>
               <p
-                className='text-[11px] tracking-[0.18em]
+                className='text-[15px] tracking-[0.18em]
                 text-[#34483C] font-bold'
               >
-                খবরনামা
+                সম্পাদকীয়
               </p>
 
-              <p className='text-[12px] text-[#202020]/50 mt-1'>
+              {/* <p className='text-[12px] text-[#202020]/50 mt-1'>
                 সময়ের সত্য কথন
-              </p>
+              </p> */}
             </div>
           </div>
         </div>

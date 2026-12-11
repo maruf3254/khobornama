@@ -274,9 +274,9 @@ const Popular = () => {
             {featuredNews.length > 0 && (
               <section>
                 <div className='border-b border-[#202020]/20 pb-3 mb-5'>
-                  <p className='text-xs uppercase tracking-widest text-[#34483C] mb-1'>
+                  {/* <p className='text-xs uppercase tracking-widest text-[#34483C] mb-1'>
                     Editor's Choice
-                  </p>
+                  </p> */}
 
                   <h2 className='text-2xl font-bold'>প্রধান সংবাদ</h2>
                 </div>
@@ -292,22 +292,22 @@ const Popular = () => {
             {trendingNews.length > 0 && (
               <section>
                 <div className='border-b border-[#202020]/20 pb-3 mb-5'>
-                  <p className='text-xs uppercase tracking-widest text-[#34483C] mb-1'>
+                  {/* <p className='text-xs uppercase tracking-widest text-[#34483C] mb-1'>
                     Most Read
-                  </p>
+                  </p> */}
 
                   <h2 className='text-2xl font-bold'>পাঠকপ্রিয় সংবাদ</h2>
                 </div>
 
-                <div className='bg-[#F8F7F4] p-5 divide-y divide-[#202020]/10'>
+                <div className='bg-[#FFF] p-5 divide-y divide-[#202020]/10'>
                   {trendingNews.map((item, index) => (
                     <div
                       key={item._id}
                       className='flex gap-4 py-4 first:pt-0 last:pb-0'
                     >
-                      <span className='text-2xl font-bold text-[#34483C]/40'>
+                      {/* <span className='text-2xl font-bold text-[#34483C]/40'>
                         {String(index + 1).padStart(2, '0')}
-                      </span>
+                      </span> */}
 
                       <div className='flex-1 min-w-0'>
                         <NewsCard news={item} variant='horizontal' />

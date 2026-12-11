@@ -116,9 +116,9 @@ const NewsCard = ({ news, variant = 'default' }) => {
           <div className='absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/50 to-transparent' />
 
           <div className='absolute bottom-0 left-0 right-0 p-5 sm:p-7 lg:p-8 text-white'>
-            <span className='inline-block bg-[#34483C] text-white text-xs font-semibold px-3 py-1.5 mb-4'>
+            {/* <span className='inline-block bg-[#34483C] text-white text-xs font-semibold px-3 py-1.5 mb-4'>
               {category}
-            </span>
+            </span> */}
 
             <h2
               className='text-2xl sm:text-3xl lg:text-[38px] font-bold leading-snug line-clamp-3 text-white group-hover:text-[#E4E1DC] transition-colors'
@@ -173,20 +173,15 @@ const NewsCard = ({ news, variant = 'default' }) => {
           </div>
 
           <div className='flex-1 min-w-0 flex flex-col justify-center'>
-            <span className='text-xs font-semibold text-[#34483C] mb-1.5'>
-              {category}
-            </span>
-
-            <h3 className='text-sm sm:text-base font-bold leading-snug text-[#202020] line-clamp-3 group-hover:text-[#34483C] transition-colors'>
+            <h3 className='text-md sm:text-base font-bold leading-snug text-[#202020] line-clamp-3 group-hover:text-[#34483C] transition-colors'>
               {title}
             </h3>
 
-            <div className='mt-2'>
-              <span className='flex items-center gap-1.5 text-[11px] text-[#202020]/50'>
-                <FiClock size={12} />
-                {formatDate(news.publishedAt)}
-              </span>
-            </div>
+            {summary && (
+              <p className='mt-1.5 text-xs sm:text-sm text-[#202020]/65 leading-relaxed line-clamp-2'>
+                {summary}
+              </p>
+            )}
           </div>
         </article>
       </Link>
@@ -231,7 +226,7 @@ const NewsCard = ({ news, variant = 'default' }) => {
 
           {/* Metadata */}
 
-          <div className='border-t border-[#202020]/10 mt-5 pt-4'>
+          {/* <div className='border-t border-[#202020]/10 mt-5 pt-4'>
             <div className='flex flex-wrap items-center justify-between gap-3'>
               <span className='text-xs text-[#202020]/50 flex items-center gap-1.5'>
                 <FiClock size={13} />
@@ -250,7 +245,7 @@ const NewsCard = ({ news, variant = 'default' }) => {
                 </span>
               </div>
             </div>
-          </div>
+          </div> */}
         </div>
       </article>
     </Link>
