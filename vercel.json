@@ -11,6 +11,10 @@
         }
       ],
       "destination": "https://khobornamabackend.vercel.app/api/seo/news/:slug"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
